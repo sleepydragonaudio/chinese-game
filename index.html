@@ -1514,51 +1514,51 @@
 
       <div class="menu-group">Базовая тренировка</div>
       <div class="menu-grid">
-        <button class="menu-btn featured" onclick="startGame('flashcards')">
-          <div class="menu-icon">🃏</div>
-          <div class="menu-info">
-            <div class="menu-title-row">
-              <strong>1. Карточки (SRS)</strong>
-              <span class="tag-new" id="flash-due-badge">SRS</span>
-            </div>
-            <span>Интервальное повторение (1 → 3 → 7 → 14 дней) с озвучкой и примерами</span>
-          </div>
-        </button>
-        <button class="menu-btn" onclick="startGame('batch5')">
+        <button class="menu-btn featured" onclick="startGame('batch5')">
           <div class="menu-icon">🌱</div>
           <div class="menu-info">
             <div class="menu-title-row">
-              <strong>16. Учить по 5 слов</strong>
-              <span class="tag-new" style="background:var(--green);">Порциями</span>
+              <strong>Учить по 5 слов</strong>
+              <span class="tag-new" style="background:var(--green);">Для нового</span>
             </div>
-            <span>Мини-цикл на 5 слов: ключи → перевод → пиньинь → пропись по памяти</span>
+            <span>Запоминай порциями: ключи → перевод → пиньинь → пропись по памяти</span>
+          </div>
+        </button>
+        <button class="menu-btn" onclick="startGame('flashcards')">
+          <div class="menu-icon">🃏</div>
+          <div class="menu-info">
+            <div class="menu-title-row">
+              <strong>Карточки (SRS)</strong>
+              <span class="tag-new" id="flash-due-badge">SRS</span>
+            </div>
+            <span>Повторение знакомого (1 → 3 → 7 → 14 дней) с ключами и примерами</span>
           </div>
         </button>
         <button class="menu-btn" onclick="startGame('writing')">
           <div class="menu-icon">✍️</div>
           <div class="menu-info">
-            <strong>12. Прописи (порядок черт)</strong>
-            <span>Рисуй иероглифы с контуром или по памяти — проверка порядка и направления</span>
+            <strong>Прописи</strong>
+            <span>Пиши иероглифы по памяти с проверкой черт и словами в контексте</span>
           </div>
         </button>
         <button class="menu-btn" onclick="startGame('reading')">
           <div class="menu-icon">📖</div>
           <div class="menu-info">
             <div class="menu-title-row">
-              <strong>15. Чтение (мини-тексты)</strong>
+              <strong>Чтение (мини-тексты)</strong>
               <span class="tag-new" id="menu-read-badge" style="background:var(--blue);">0 / 12</span>
             </div>
-            <span>Короткие тексты только из твоих иероглифов — нажми на слово для подсказки</span>
+            <span>Короткие истории только из твоих иероглифов — подсказка по тапу</span>
           </div>
         </button>
         <button class="menu-btn" onclick="startGame('mistakes')">
           <div class="menu-icon">🎯</div>
           <div class="menu-info">
             <div class="menu-title-row">
-              <strong>14. Работа над ошибками</strong>
+              <strong>Работа над ошибками</strong>
               <span class="mistake-count-badge" id="menu-mistakes-badge" style="display:none;">0</span>
             </div>
-            <span>Отрабатывай именно те слова, в которых были промахи</span>
+            <span>Отрабатывай слова, в которых чаще всего были промахи</span>
           </div>
         </button>
       </div>
@@ -1573,101 +1573,104 @@
         </div>
         <div class="topic-chips" id="games-topics" style="margin-top:0;"></div>
       </div>
-      <div class="menu-group" style="margin-top:4px;">Аркада, тоны и слух</div>
+      <div class="menu-group" style="margin-top:4px;">Разговор и грамматика</div>
       <div class="menu-grid">
-        <button class="menu-btn" onclick="startGame('tones')">
-          <div class="menu-icon">🎵</div>
+        <button class="menu-btn featured" onclick="startGame('dialogues')">
+          <div class="menu-icon">💬</div>
           <div class="menu-info">
-            <strong>2. Тоновый тир</strong>
-            <span>Выбери правильный тон (1–4 или нейтральный) для каждого слога</span>
+            <div class="menu-title-row">
+              <strong>Мини-диалоги</strong>
+              <span class="tag-new">Новое</span>
+            </div>
+            <span>Собеседник задаёт вопрос — выбери живой и правильный ответ</span>
           </div>
         </button>
-        <button class="menu-btn" onclick="startGame('blitz')">
-          <div class="menu-icon">⚡</div>
+        <button class="menu-btn" onclick="startGame('grammar')">
+          <div class="menu-icon">🧭</div>
           <div class="menu-info">
-            <strong>3. Блиц 60 секунд</strong>
-            <span>Быстрая аркада на скорость и комбо — рекорд сохраняется</span>
-          </div>
-        </button>
-        <button class="menu-btn" onclick="startGame('dictation')">
-          <div class="menu-icon">🎧</div>
-          <div class="menu-info">
-            <strong>13. Аудио-диктант</strong>
-            <span>Слушай фразу без текста и собирай её из иероглифов на слух</span>
+            <div class="menu-title-row">
+              <strong>Порядок слов и ловушки</strong>
+              <span class="tag-new" style="background:var(--blue);">Новое</span>
+            </div>
+            <span>Время и место до глагола, 不太, 都, 两/二 — с короткими правилами</span>
           </div>
         </button>
       </div>
 
       <div class="menu-group">Иероглифы и фразы</div>
       <div class="menu-grid">
+        <button class="menu-btn" onclick="startGame('vtwins')">
+          <div class="menu-icon">🔍</div>
+          <div class="menu-info">
+            <strong>Двойники (похожие знаки)</strong>
+            <span>Отличай похожие иероглифы (人/入, 天/太, 吃/喝, 做/坐)</span>
+          </div>
+        </button>
         <button class="menu-btn" onclick="startGame('py2hz')">
           <div class="menu-icon">🧩</div>
           <div class="menu-info">
-            <strong>4. Пиньинь → иероглифы</strong>
-            <span>Перетащи или нажми на иероглифы под нужные слоги (с ловушками)</span>
+            <strong>Пиньинь → иероглифы</strong>
+            <span>Подставь нужные иероглифы под слоги (с ловушками)</span>
           </div>
         </button>
         <button class="menu-btn" onclick="startGame('hz2py')">
           <div class="menu-icon">🔤</div>
           <div class="menu-info">
-            <strong>5. Иероглифы → пиньинь</strong>
+            <strong>Иероглифы → пиньинь</strong>
             <span>Подбери слоги с правильными тонами под иероглифы</span>
           </div>
         </button>
         <button class="menu-btn" onclick="startGame('order')">
           <div class="menu-icon">🧱</div>
           <div class="menu-info">
-            <strong>6. Собери фразу</strong>
+            <strong>Собери фразу</strong>
             <span>Дан перевод — расставь китайские слова в правильном порядке</span>
           </div>
         </button>
         <button class="menu-btn" onclick="startGame('time')">
           <div class="menu-icon">🕒</div>
           <div class="menu-info">
-            <strong>7. Время и даты</strong>
+            <strong>Время и даты</strong>
             <span>«15:45», «четверг, 8 октября», дата рождения + ловушка 二 / 两</span>
           </div>
         </button>
         <button class="menu-btn" onclick="startGame('pairs')">
           <div class="menu-icon">🔗</div>
           <div class="menu-info">
-            <strong>8. Найди пару</strong>
+            <strong>Найди пару</strong>
             <span>Соедини слово с переводом или с пиньинем</span>
-          </div>
-        </button>
-        <button class="menu-btn" onclick="startGame('vtwins')">
-          <div class="menu-icon">🔍</div>
-          <div class="menu-info">
-            <div class="menu-title-row">
-              <strong>17. Двойники (похожие знаки)</strong>
-              <span class="tag-new">Новое</span>
-            </div>
-            <span>Отличай похожие иероглифы (人/入, 天/太, 吃/喝, 做/坐) с разбором черт</span>
           </div>
         </button>
       </div>
 
-      <div class="menu-group">Фонетика (с озвучкой)</div>
+      <div class="menu-group">Аркада, слух и фонетика</div>
       <div class="menu-grid">
+        <button class="menu-btn" onclick="startGame('tones')">
+          <div class="menu-icon">🎵</div>
+          <div class="menu-info">
+            <strong>Тоновый тир</strong>
+            <span>Выбери правильный тон (1–4 или нейтральный) для каждого слога</span>
+          </div>
+        </button>
+        <button class="menu-btn" onclick="startGame('blitz')">
+          <div class="menu-icon">⚡</div>
+          <div class="menu-info">
+            <strong>Блиц 60 секунд</strong>
+            <span>Быстрая аркада на скорость и комбо — рекорд сохраняется</span>
+          </div>
+        </button>
+        <button class="menu-btn" onclick="startGame('dictation')">
+          <div class="menu-icon">🎧</div>
+          <div class="menu-info">
+            <strong>Аудио-диктант</strong>
+            <span>Слушай фразу без текста и собирай её из иероглифов на слух</span>
+          </div>
+        </button>
         <button class="menu-btn" onclick="startGame('syllables')">
           <div class="menu-icon">🗣️</div>
           <div class="menu-info">
-            <strong>9. Сложные слоги</strong>
-            <span>4 тона одного слога (ü, zh/z, ang/an) — на слух или с учителем</span>
-          </div>
-        </button>
-        <button class="menu-btn" onclick="startGame('combos')">
-          <div class="menu-icon">🌊</div>
-          <div class="menu-info">
-            <strong>10. Коварные сочетания</strong>
-            <span>Слова и связки с перепадами тонов (включая новые с доски)</span>
-          </div>
-        </button>
-        <button class="menu-btn" onclick="startGame('twins')">
-          <div class="menu-icon">👯</div>
-          <div class="menu-info">
-            <strong>11. Фонетические близнецы</strong>
-            <span>Похожие по звучанию слоги и слова (xīn/xīng, xuéxí/xiūxi)</span>
+            <strong>Фонетика на слух</strong>
+            <span>Сложные слоги, коварные сочетания и фонетические близнецы</span>
           </div>
         </button>
       </div>
@@ -1681,6 +1684,10 @@
           <span id="cloud-sync-detail" style="font-size:11px; opacity:0.85;">Авто</span>
         </div>
         <button id="cloud-sync-btn" onclick="manualCloudSync()" style="display:none; border:1px solid var(--blue); background:var(--surface); color:var(--blue); border-radius:8px; padding:5px 9px; font-size:11.5px; font-weight:700; cursor:pointer; flex-shrink:0;">🔄 Синхр.</button>
+      </div>
+      <div class="btn-row" style="margin-bottom:12px;">
+        <button class="tool-btn" onclick="openBackupModal('export')">📤 Бэкап прогресса</button>
+        <button class="tool-btn" onclick="openBackupModal('import')">📥 Восстановить</button>
       </div>
       <div class="stats-grid">
         <div class="stat-box">
@@ -1716,7 +1723,7 @@
 
   <!-- ================= MODE 1: FLASHCARDS ================= -->
   <div id="screen-flashcards" style="display:none;">
-    <div class="game-header">1. Карточки-изучалка</div>
+    <div class="game-header">Карточки (SRS)</div>
     <div class="game-sub" id="flash-sub">Нажми на карточку, чтобы перевернуть</div>
     <div class="audio-bar">
       <button class="audio-btn" onclick="speakFlash(1.0)">🔊 Озвучить</button>
@@ -1756,7 +1763,7 @@
 
   <!-- ================= MODE 2: TONE SHOOTER ================= -->
   <div id="screen-tones" style="display:none;">
-    <div class="game-header">2. Тоновый тир</div>
+    <div class="game-header">Тоновый тир</div>
     <div class="game-sub">Выбери тон для выделенного слога</div>
     <div class="tone-word-box">
       <div class="tone-hz hz" id="tone-hz"></div>
@@ -1783,7 +1790,7 @@
 
   <!-- ================= MODE 3: BLITZ 60s ================= -->
   <div id="screen-blitz" style="display:none;">
-    <div class="game-header">3. Блиц 60 секунд</div>
+    <div class="game-header">Блиц 60 секунд</div>
     <div id="blitz-active">
       <div class="blitz-hud">
         <span id="blitz-timer">⏱ 60с</span>
@@ -1830,7 +1837,7 @@
 
   <!-- ================= MODE 8: PAIRS ================= -->
   <div id="screen-pairs" style="display:none;">
-    <div class="game-header">8. Найди пару</div>
+    <div class="game-header">Найди пару</div>
     <div class="game-sub" id="pairs-sub"></div>
     <div class="pairs">
       <div class="pairs-col hz" id="pairs-left"></div>
@@ -1847,9 +1854,10 @@
   <!-- ================= MODES 9-11: PHONETICS ================= -->
   <div id="screen-phonetics" style="display:none;">
     <div class="game-header" id="phon-title"></div>
-    <div class="mode-switch">
-      <button class="scope-pill active" id="phon-mode-quiz" onclick="setPhonMode('quiz')">🎧 На слух (соло)</button>
-      <button class="scope-pill" id="phon-mode-free" onclick="setPhonMode('free')">👨‍🏫 С учителем</button>
+    <div class="mode-switch" style="grid-template-columns: repeat(3, 1fr);">
+      <button class="scope-pill active" id="phon-sub-syllables" onclick="switchPhonSub('syllables')">🗣️ Слоги</button>
+      <button class="scope-pill" id="phon-sub-combos" onclick="switchPhonSub('combos')">🌊 Сочетания</button>
+      <button class="scope-pill" id="phon-sub-twins" onclick="switchPhonSub('twins')">👯 Близнецы</button>
     </div>
     <div class="audio-bar" id="phon-audio-bar">
       <button class="audio-btn" onclick="speakPhonTarget(0.95)">🔊 Прослушать</button>
@@ -1866,7 +1874,7 @@
 
   <!-- ================= MODE 12: WRITING (ПРОПИСИ) ================= -->
   <div id="screen-writing" style="display:none;">
-    <div class="game-header">12. Прописи (тренировка написания)</div>
+    <div class="game-header">Прописи (по памяти)</div>
     <div class="mode-switch">
       <button class="scope-pill active" id="write-mode-blind" onclick="setWriteOutline(false)">🧠 По памяти</button>
       <button class="scope-pill" id="write-mode-trace" onclick="setWriteOutline(true)">👁️ Показать контур</button>
@@ -1905,7 +1913,7 @@
 
   <!-- ================= MODE 14: MISTAKES REVIEW (РАБОТА НАД ОШИБКАМИ) ================= -->
   <div id="screen-mistakes" style="display:none;">
-    <div class="game-header">14. Работа над ошибками</div>
+    <div class="game-header">Работа над ошибками</div>
     <div class="game-sub" id="mistakes-sub">Слова, в которых были ошибки — ответь верно 2 раза, чтобы закрыть слово</div>
     <div id="mistakes-empty" style="display:none;" class="blitz-summary">
       <div style="font-size:38px; margin-bottom:6px;">🎉</div>
@@ -1993,7 +2001,7 @@
 
   <!-- ================= MODE 15: READING (МИНИ-ТЕКСТЫ) ================= -->
   <div id="screen-reading" style="display:none;">
-    <div class="game-header">15. Чтение (мини-тексты)</div>
+    <div class="game-header">Чтение (мини-тексты)</div>
     <div class="read-nav">
       <button class="icon-btn" onclick="prevReadText()" title="Предыдущий текст">←</button>
       <div class="read-nav-title">
@@ -2022,7 +2030,7 @@
 
   <!-- ================= MODE 16: BATCH 5 (УЧИТЬ ПО 5 СЛОВ) ================= -->
   <div id="screen-batch5" style="display:none;">
-    <div class="game-header">16. Учить по 5 слов</div>
+    <div class="game-header">Учить по 5 слов</div>
     <div id="batch5-active">
       <div class="daily-prog-row">
         <span id="batch5-step-label">Шаг 1 из 15</span>
@@ -2102,7 +2110,7 @@
 
   <!-- ================= MODE 17: VISUAL TWINS (ДВОЙНИКИ) ================= -->
   <div id="screen-vtwins" style="display:none;">
-    <div class="game-header">17. Двойники (похожие знаки)</div>
+    <div class="game-header">Двойники (похожие знаки)</div>
     <div class="game-sub">Выбери точный иероглиф среди визуально похожих</div>
     <div class="audio-bar">
       <button class="audio-btn" onclick="speakVTwin(0.9)">🔊 Озвучить</button>
@@ -2119,6 +2127,47 @@
       <button class="btn-primary" onclick="nextRound()">Следующее задание ➔</button>
     </div>
     <div class="score-line" id="vtwins-score"></div>
+  </div>
+
+  <!-- ================= DIALOGUES (МИНИ-ДИАЛОГИ) ================= -->
+  <div id="screen-dialogues" style="display:none;">
+    <div class="game-header">Мини-диалоги</div>
+    <div class="game-sub">Выбери естественный ответ собеседнику</div>
+    <div class="audio-bar">
+      <button class="audio-btn" onclick="speakDialogue(0.9)">🔊 Реплика</button>
+      <button class="audio-btn secondary" id="dlg-py-btn" onclick="toggleDialoguePy()">👁️ Пиньинь</button>
+    </div>
+    <div class="blitz-q" style="text-align:left; padding:16px 14px;">
+      <div class="blitz-q-type">Собеседник спрашивает:</div>
+      <div class="blitz-q-main hz" id="dlg-q-hz" style="font-size:24px;">你爸爸做什么工作？</div>
+      <div id="dlg-q-py" style="font-size:13.5px; color:var(--blue); font-weight:700; margin-top:4px; display:none;"></div>
+      <div id="dlg-q-ru" style="font-size:12.5px; color:var(--text-muted); margin-top:4px; display:none;"></div>
+    </div>
+    <div class="read-quiz-opts" id="dlg-opts" style="margin-bottom:10px;"></div>
+    <div class="feedback" id="dlg-feedback"></div>
+    <div class="nav-btn-row">
+      <button class="btn-prev" id="prev-btn-dialogues" onclick="prevRound()">← Назад</button>
+      <button class="btn-primary" onclick="nextRound()">Следующий диалог ➔</button>
+    </div>
+    <div class="score-line" id="dlg-score"></div>
+  </div>
+
+  <!-- ================= GRAMMAR TRAPS (ПОРЯДОК СЛОВ И ЛОВУШКИ) ================= -->
+  <div id="screen-grammar" style="display:none;">
+    <div class="game-header">Порядок слов и ловушки</div>
+    <div class="game-sub">Выбери грамматически правильный вариант</div>
+    <div class="blitz-q" style="padding:16px 14px;">
+      <div class="blitz-q-type">Как сказать по-китайски:</div>
+      <div class="blitz-q-main ru-q" id="gram-ru" style="font-size:19px;">Я каждый день пью пиво.</div>
+    </div>
+    <div class="read-quiz-opts" id="gram-opts" style="margin-bottom:10px;"></div>
+    <div class="feedback" id="gram-feedback"></div>
+    <div class="parts-box" id="gram-rule" style="display:none;"></div>
+    <div class="nav-btn-row">
+      <button class="btn-prev" id="prev-btn-grammar" onclick="prevRound()">← Назад</button>
+      <button class="btn-primary" onclick="nextRound()">Следующее правило ➔</button>
+    </div>
+    <div class="score-line" id="gram-score"></div>
   </div>
 </div>
 
@@ -2165,6 +2214,23 @@
     <div class="btn-row" style="margin-bottom:0;">
       <button class="tool-btn good" id="modal-mark-btn" onclick="toggleModalLearned()">✅ Отметить выученным</button>
       <button class="tool-btn" onclick="closeWordModal()">Закрыть</button>
+    </div>
+  </div>
+</div>
+
+<!-- ================= BACKUP EXPORT / IMPORT MODAL ================= -->
+<div class="modal-backdrop" id="backup-modal" onclick="if(event.target===this) closeBackupModal()">
+  <div class="modal-card" style="text-align:left;">
+    <div class="modal-close-row">
+      <strong id="backup-modal-title" style="font-size:15px;">Бэкап прогресса</strong>
+      <button class="icon-btn" onclick="closeBackupModal()">✕</button>
+    </div>
+    <p id="backup-modal-sub" style="font-size:12.5px; color:var(--text-muted); margin:4px 0 10px;"></p>
+    <textarea id="backup-textarea" rows="5" style="width:100%; border-radius:10px; border:1.5px solid var(--border); background:var(--surface-2); color:var(--text); padding:8px; font-family:monospace; font-size:11.5px; resize:vertical; margin-bottom:10px;"></textarea>
+    <div id="backup-status" style="font-size:12.5px; font-weight:700; min-height:18px; margin-bottom:8px;"></div>
+    <div class="btn-row" style="margin-bottom:0;">
+      <button class="tool-btn good" id="backup-action-btn" onclick="runBackupAction()">Скопировать</button>
+      <button class="tool-btn" onclick="closeBackupModal()">Закрыть</button>
     </div>
   </div>
 </div>
@@ -3338,7 +3404,7 @@
   }
 
   function showScreen(name) {
-    ['menu', 'daily', 'flashcards', 'tones', 'blitz', 'slots', 'pairs', 'phonetics', 'writing', 'mistakes', 'reading', 'batch5', 'vtwins'].forEach(n => {
+    ['menu', 'daily', 'flashcards', 'tones', 'blitz', 'slots', 'pairs', 'phonetics', 'writing', 'mistakes', 'reading', 'batch5', 'vtwins', 'dialogues', 'grammar'].forEach(n => {
       document.getElementById('screen-' + n).style.display = n === name ? 'block' : 'none';
     });
     const inGame = name !== 'menu';
@@ -3896,27 +3962,29 @@
     flashcards: { kind: 'flashcards' },
     tones: { kind: 'tones' },
     blitz: { kind: 'blitz' },
-    py2hz: { kind: 'slots', title: '4. Пиньинь → иероглифы', sub: 'Нажми на иероглиф или перетащи его под слог', build: buildPyToHz },
-    hz2py: { kind: 'slots', title: '5. Иероглифы → пиньинь', sub: 'Нажми на слог или перетащи его под иероглиф', build: buildHzToPy },
-    order: { kind: 'slots', title: '6. Собери фразу', sub: 'Расставь слова в правильном порядке', build: buildOrder },
-    time: { kind: 'slots', title: '7. Время и даты', sub: 'Собери ответ из иероглифов (подсказка покажет пиньинь)', build: buildTime },
-    pairs: { kind: 'pairs', title: '8. Найди пару', build: buildPairs },
-    syllables: { kind: 'phon', title: '9. Сложные слоги' },
-    combos: { kind: 'phon', title: '10. Коварные сочетания' },
-    twins: { kind: 'phon', title: '11. Фонетические близнецы' },
+    py2hz: { kind: 'slots', title: 'Пиньинь → иероглифы', sub: 'Нажми на иероглиф или перетащи его под слог', build: buildPyToHz },
+    hz2py: { kind: 'slots', title: 'Иероглифы → пиньинь', sub: 'Нажми на слог или перетащи его под иероглиф', build: buildHzToPy },
+    order: { kind: 'slots', title: 'Собери фразу', sub: 'Расставь слова в правильном порядке', build: buildOrder },
+    time: { kind: 'slots', title: 'Время и даты', sub: 'Собери ответ из иероглифов (подсказка покажет пиньинь)', build: buildTime },
+    pairs: { kind: 'pairs', title: 'Найди пару', build: buildPairs },
+    syllables: { kind: 'phon', title: 'Фонетика: сложные слоги' },
+    combos: { kind: 'phon', title: 'Фонетика: сочетания тонов' },
+    twins: { kind: 'phon', title: 'Фонетика: близнецы' },
     writing: { kind: 'writing' },
-    dictation: { kind: 'slots', title: '13. Аудио-диктант', sub: 'Прослушай фразу и собери её из иероглифов (без пиньиня!)', build: buildDictation },
+    dictation: { kind: 'slots', title: 'Аудио-диктант', sub: 'Прослушай фразу и собери её из иероглифов (без пиньиня!)', build: buildDictation },
     mistakes: { kind: 'mistakes' },
     reading: { kind: 'reading' },
     batch5: { kind: 'batch5' },
-    vtwins: { kind: 'vtwins' }
+    vtwins: { kind: 'vtwins' },
+    dialogues: { kind: 'dialogues' },
+    grammar: { kind: 'grammar' }
   };
 
   let roundHistory = [];
 
   function updatePrevButtons() {
     const canPrev = roundHistory.length > 0;
-    ['tones', 'slots', 'pairs', 'phon', 'writing', 'mistakes', 'vtwins'].forEach(k => {
+    ['tones', 'slots', 'pairs', 'phon', 'writing', 'mistakes', 'vtwins', 'dialogues', 'grammar'].forEach(k => {
       const b = document.getElementById('prev-btn-' + k);
       if (b) b.disabled = !canPrev;
     });
@@ -3926,8 +3994,8 @@
     if (!state || !state.mode || state.mode === 'menu') return;
     const def = MODES[state.mode];
     if (!def) return;
-    if (['tones', 'slots', 'pairs', 'phon', 'writing', 'mistakes', 'vtwins'].includes(def.kind)) {
-      if (state.task || state.cards || state.item || state.vtwin) {
+    if (['tones', 'slots', 'pairs', 'phon', 'writing', 'mistakes', 'vtwins', 'dialogues', 'grammar'].includes(def.kind)) {
+      if (state.task || state.cards || state.item || state.vtwin || state.dlg || state.gram) {
         roundHistory.push(state);
         if (roundHistory.length > 15) roundHistory.shift();
       }
@@ -3950,6 +4018,8 @@
     else if (def.kind === 'writing') { showScreen('writing'); renderWriteUI(); initHanziWriter(); }
     else if (def.kind === 'mistakes') { showScreen('mistakes'); if (state.item) renderMistakeQ(); }
     else if (def.kind === 'vtwins') renderVTwin();
+    else if (def.kind === 'dialogues') renderDialogue();
+    else if (def.kind === 'grammar') renderGrammar();
     updatePrevButtons();
   };
 
@@ -4012,7 +4082,7 @@
       state = { mode: state.mode, cards, targetIdx, answered: false, pickedIdx: -1, score };
       renderPhon(def);
       updatePrevButtons();
-      if (store.phonMode === 'quiz') setTimeout(() => speakPhonTarget(0.92), 180);
+      setTimeout(() => speakPhonTarget(0.92), 180);
       return;
     }
     if (def.kind === 'writing') {
@@ -4027,6 +4097,16 @@
     }
     if (def.kind === 'vtwins') {
       startVTwinRound(score);
+      updatePrevButtons();
+      return;
+    }
+    if (def.kind === 'dialogues') {
+      startDialogueRound(score);
+      updatePrevButtons();
+      return;
+    }
+    if (def.kind === 'grammar') {
+      startGrammarRound(score);
       updatePrevButtons();
     }
   };
@@ -4190,11 +4270,11 @@
   }
 
   /* ---------- Логика фонетики (9–11) ---------- */
-  window.setPhonMode = function (pm) {
-    store.phonMode = pm;
-    saveStore();
+  window.switchPhonSub = function (sub) {
+    if (!MODES[sub]) return;
     playSfx('tap');
-    renderPhon(MODES[state.mode]);
+    state.mode = sub;
+    window.nextRound();
   };
   window.speakPhonTarget = function (rate) {
     if (!state.cards || state.targetIdx === undefined) return;
@@ -4206,12 +4286,6 @@
     toggleSpeakZh(charMatch || targetPy, rate);
   };
   function tapPhonCard(idx) {
-    if (store.phonMode === 'free') {
-      state.cards = state.cards.map((c, i) => ({ ...c, selected: i === idx ? !c.selected : false }));
-      playSfx('tap');
-      renderPhon(MODES[state.mode]);
-      return;
-    }
     if (state.answered) return;
     state.answered = true;
     state.pickedIdx = idx;
@@ -4351,9 +4425,11 @@
   function renderPhon(def) {
     showScreen('phonetics');
     document.getElementById('phon-title').textContent = def.title;
-    document.getElementById('phon-mode-quiz').classList.toggle('active', store.phonMode === 'quiz');
-    document.getElementById('phon-mode-free').classList.toggle('active', store.phonMode === 'free');
-    document.getElementById('phon-audio-bar').style.display = store.phonMode === 'quiz' ? 'flex' : 'none';
+    ['syllables', 'combos', 'twins'].forEach(k => {
+      const b = document.getElementById('phon-sub-' + k);
+      if (b) b.classList.toggle('active', state.mode === k);
+    });
+    document.getElementById('phon-audio-bar').style.display = 'flex';
     document.getElementById('phon-score').textContent = state.score ? `Угадано за сессию: ${state.score}` : '';
 
     const container = document.getElementById('cards-container');
@@ -4362,8 +4438,7 @@
     container.innerHTML = '';
     state.cards.forEach((card, i) => {
       let cls = 'card';
-      if (store.phonMode === 'free' && card.selected) cls += ' selected';
-      if (store.phonMode === 'quiz' && state.answered) {
+      if (state.answered) {
         if (i === state.targetIdx) cls += ' ok';
         else if (i === state.pickedIdx) cls += ' bad';
       }
@@ -4374,7 +4449,7 @@
 
     const fb = document.getElementById('phon-feedback');
     fb.className = 'feedback';
-    if (store.phonMode === 'quiz' && state.answered) {
+    if (state.answered) {
       if (state.pickedIdx === state.targetIdx) {
         fb.classList.add('good');
         fb.textContent = '✅ Точно в цель!';
@@ -4383,7 +4458,7 @@
         fb.textContent = `❌ Загадано было: ${state.cards[state.targetIdx].text}`;
       }
     } else {
-      fb.textContent = store.phonMode === 'quiz' ? 'Нажми «Прослушать» и выбери нужный вариант' : 'Выдели карточку, чтобы показать выбор';
+      fb.textContent = 'Нажми «Прослушать» и выбери нужный вариант';
     }
   }
 
@@ -5502,6 +5577,220 @@
 
   window.speakVTwin = function (rate) {
     if (state.vtwin && state.vtwin.target) toggleSpeakZh(state.vtwin.target.c, rate);
+  };
+
+  /* =====================================================================
+     МИНИ-ДИАЛОГИ (ВОПРОС → ОТВЕТ)
+     ===================================================================== */
+  const DIALOGUES = [{"q": "你爸爸做什么工作？", "qPy": "nǐ bà ba zuò shén me gōng zuò", "qRu": "Кем работает твой папа?", "opts": [{"h": "他是医生，在医院工作。", "p": "tā shì yī shēng, zài yī yuàn gōng zuò", "r": "Он врач, работает в больнице.", "ok": true}, {"h": "现在下午三点半。", "p": "xiàn zài xià wǔ sān diǎn bàn", "r": "Сейчас 3:30 дня.", "ok": false}, {"h": "这个米饭不太辣。", "p": "zhè ge mǐ fàn bú tài là", "r": "Этот рис не слишком острый.", "ok": false}]}, {"q": "他是哪里人？", "qPy": "tā shì nǎ lǐ rén", "qRu": "Откуда он родом?", "opts": [{"h": "他是上海人，但是现在住在美国。", "p": "tā shì shàng hǎi rén, dàn shì xiàn zài zhù zài měi guó", "r": "Он из Шанхая, но сейчас живёт в США.", "ok": true}, {"h": "他三十五岁。", "p": "tā sān shí wǔ suì", "r": "Ему тридцать пять лет.", "ok": false}, {"h": "他喜欢喝甜茶。", "p": "tā xǐ huan hē tián chá", "r": "Он любит пить сладкий чай.", "ok": false}]}, {"q": "你想喝什么饮料？", "qPy": "nǐ xiǎng hē shén me yǐn liào", "qRu": "Какой напиток ты хочешь выпить?", "opts": [{"h": "我想喝果汁，不喝酒。", "p": "wǒ xiǎng hē guǒ zhī, bù hē jiǔ", "r": "Я хочу выпить сок, алкоголь не пью.", "ok": true}, {"h": "商店在东，咖啡馆在西。", "p": "shāng diàn zài dōng, kā fēi guǎn zài xī", "r": "Магазин на востоке, кафе на западе.", "ok": false}, {"h": "今天天气很凉爽。", "p": "jīn tiān tiān qì hěn liáng shuǎng", "r": "Сегодня очень прохладная погода.", "ok": false}]}, {"q": "请问，现在几点？", "qPy": "qǐng wèn, xiàn zài jǐ diǎn", "qRu": "Скажите, пожалуйста, который сейчас час?", "opts": [{"h": "现在上午十点一刻。", "p": "xiàn zài shàng wǔ shí diǎn yī kè", "r": "Сейчас 10:15 утра.", "ok": true}, {"h": "今天十月八号星期四。", "p": "jīn tiān shí yuè bā hào xīng qī sì", "r": "Сегодня 8 октября, четверг.", "ok": false}, {"h": "明天是我的生日。", "p": "míng tiān shì wǒ de shēng rì", "r": "Завтра мой день рождения.", "ok": false}]}, {"q": "你妹妹和弟弟是学生吗？", "qPy": "nǐ mèi mei hé dì di shì xué sheng ma", "qRu": "Твои младшие сестра и брат — студенты?", "opts": [{"h": "我弟弟是学生，但是我妹妹是记者。", "p": "wǒ dì di shì xué sheng, dàn shì wǒ mèi mei shì jì zhě", "r": "Брат — студент, но сестра — журналист.", "ok": true}, {"h": "他们家有猫和狗。", "p": "tā men jiā yǒu māo hé gǒu", "r": "У них дома есть кошка и собака.", "ok": false}, {"h": "我每天学习汉语。", "p": "wǒ měi tiān xué xí hàn yǔ", "r": "Я каждый день учу китайский.", "ok": false}]}, {"q": "你妈妈在哪里工作？", "qPy": "nǐ mā ma zài nǎ lǐ gōng zuò", "qRu": "Где работает твоя мама?", "opts": [{"h": "她在医院工作，我爸爸妈妈都是医生。", "p": "tā zài yī yuàn gōng zuò, wǒ bà ba mā ma dōu shì yī shēng", "r": "Она работает в больнице, оба родителя врачи.", "ok": true}, {"h": "她很会跳舞。", "p": "tā hěn huì tiào wǔ", "r": "Она очень хорошо умеет танцевать.", "ok": false}, {"h": "她喜欢温暖的天气。", "p": "tā xǐ huan wēn nuǎn de tiān qì", "r": "Ей нравится тёплая погода.", "ok": false}]}, {"q": "这个米饭好吃吗？", "qPy": "zhè ge mǐ fàn hǎo chī ma", "qRu": "Этот рис вкусный?", "opts": [{"h": "很好吃！不太辣，也不太咸。", "p": "hěn hǎo chī! bú tài là, yě bú tài xián", "r": "Очень вкусный! Не слишком острый и не слишком солёный.", "ok": true}, {"h": "这是入口，不是出口。", "p": "zhè shì rù kǒu, bú shì chū kǒu", "r": "Это вход, а не выход.", "ok": false}, {"h": "我哥哥住在澳大利亚。", "p": "wǒ gē ge zhù zài ào dà lì yà", "r": "Мой старший брат живёт в Австралии.", "ok": false}]}, {"q": "你想一起去咖啡馆吗？", "qPy": "nǐ xiǎng yī qǐ qù kā fēi guǎn ma", "qRu": "Хочешь сходить вместе в кафе?", "opts": [{"h": "行！我想喝咖啡，也想吃点东西。", "p": "xíng! wǒ xiǎng hē kā fēi, yě xiǎng chī diǎn dōng xi", "r": "Годится! Хочу выпить кофе и немного перекусить.", "ok": true}, {"h": "昨天星期三。", "p": "zuó tiān xīng qī sān", "r": "Вчера была среда.", "ok": false}, {"h": "他是数学老师。", "p": "tā shì shù xué lǎo shī", "r": "Он учитель математики.", "ok": false}]}, {"q": "今天天气冷吗？", "qPy": "jīn tiān tiān qì lěng ma", "qRu": "Сегодня холодно?", "opts": [{"h": "不冷，今天是晴天，很温暖。", "p": "bù lěng, jīn tiān shì qíng tiān, hěn wēn nuǎn", "r": "Не холодно, сегодня ясно и очень тепло.", "ok": true}, {"h": "我现在在家休息。", "p": "wǒ xiàn zài zài jiā xiū xi", "r": "Я сейчас отдыхаю дома.", "ok": false}, {"h": "我会写一点点汉字。", "p": "wǒ huì xiě yī diǎn diǎn hàn zì", "r": "Я умею немного писать иероглифы.", "ok": false}]}, {"q": "他是谁？他真高！", "qPy": "tā shì shéi? tā zhēn gāo!", "qRu": "Кто он? Он действительно высокий!", "opts": [{"h": "他是我最喜欢的篮球运动员。", "p": "tā shì wǒ zuì xǐ huan de lán qiú yùn dòng yuán", "r": "Он мой любимый баскетболист.", "ok": true}, {"h": "我现在两点半回家。", "p": "wǒ xiàn zài liǎng diǎn bàn huí jiā", "r": "Я возвращаюсь домой в половине третьего.", "ok": false}, {"h": "晚上我们观察烟花。", "p": "wǎn shang wǒ men guān chá yān huā", "r": "Вечером мы смотрим фейерверк.", "ok": false}]}, {"q": "我是俄罗斯人，你呢？", "qPy": "wǒ shì é luó sī rén, nǐ ne", "qRu": "Я из России, а ты?", "opts": [{"h": "我也是俄罗斯人，住在俄罗斯的南部。", "p": "wǒ yě shì é luó sī rén, zhù zài é luó sī de nán bù", "r": "Я тоже из России, живу на юге России.", "ok": true}, {"h": "我不知道几点。", "p": "wǒ bù zhī dao jǐ diǎn", "r": "Я не знаю, который час.", "ok": false}, {"h": "牛奶很好喝。", "p": "niú nǎi hěn hǎo hē", "r": "Молоко очень вкусное.", "ok": false}]}, {"q": "请问，入口在这里吗？", "qPy": "qǐng wèn, rù kǒu zài zhè lǐ ma", "qRu": "Скажите, пожалуйста, вход здесь?", "opts": [{"h": "不对，这是出口，不是入口。", "p": "bú duì, zhè shì chū kǒu, bú shì rù kǒu", "r": "Неверно, это выход, а не вход.", "ok": true}, {"h": "我有两个孩子。", "p": "wǒ yǒu liǎng ge hái zi", "r": "У меня двое детей.", "ok": false}, {"h": "他哥哥是消防员。", "p": "tā gē ge shì xiāo fáng yuán", "r": "Его старший брат — пожарный.", "ok": false}]}, {"q": "你会说汉语吗？", "qPy": "nǐ huì shuō hàn yǔ ma", "qRu": "Ты умеешь говорить по-китайски?", "opts": [{"h": "我会说一点点汉语，也会写一点点汉字。", "p": "wǒ huì shuō yī diǎn diǎn hàn yǔ, yě huì xiě yī diǎn diǎn hàn zì", "r": "Я умею чуть-чуть говорить по-китайски и немного писать иероглифы.", "ok": true}, {"h": "昨天晚上有雾。", "p": "zuó tiān wǎn shang yǒu wù", "r": "Вчера вечером был туман.", "ok": false}, {"h": "我喜欢喝牛奶和茶。", "p": "wǒ xǐ huan hē niú nǎi hé chá", "r": "Я люблю пить молоко и чай.", "ok": false}]}, {"q": "你的生日是几月几号？", "qPy": "nǐ de shēng rì shì jǐ yuè jǐ hào", "qRu": "Какого числа у тебя день рождения?", "opts": [{"h": "我的生日是三月十二号。", "p": "wǒ de shēng rì shì sān yuè shí èr hào", "r": "Мой день рождения 12 марта.", "ok": true}, {"h": "现在差一刻三点。", "p": "xiàn zài chà yī kè sān diǎn", "r": "Сейчас без четверти три.", "ok": false}, {"h": "他在家打字工作。", "p": "tā zài jiā dǎ zì gōng zuò", "r": "Он печатает и работает дома.", "ok": false}]}];
+
+  function startDialogueRound(score) {
+    const item = pickNoRepeat(DIALOGUES, 'dialogues');
+    const opts = shuffle(item.opts.map(o => ({ ...o })));
+    state = { mode: 'dialogues', dlg: { item, opts }, showPy: false, answered: false, picked: -1, score };
+    renderDialogue();
+    setTimeout(() => speakZh(item.q, 0.9), 180);
+  }
+
+  function renderDialogue() {
+    showScreen('dialogues');
+    const { item, opts } = state.dlg;
+    document.getElementById('dlg-q-hz').textContent = item.q;
+    const pyEl = document.getElementById('dlg-q-py');
+    const ruEl = document.getElementById('dlg-q-ru');
+    pyEl.textContent = item.qPy;
+    ruEl.textContent = item.qRu;
+    pyEl.style.display = (state.showPy || state.answered) ? 'block' : 'none';
+    ruEl.style.display = state.answered ? 'block' : 'none';
+    document.getElementById('dlg-py-btn').classList.toggle('on', !!state.showPy);
+
+    const box = document.getElementById('dlg-opts');
+    box.innerHTML = '';
+    opts.forEach((o, i) => {
+      const b = document.createElement('button');
+      b.className = 'read-quiz-opt';
+      if (state.answered) {
+        if (o.ok) b.classList.add('ok');
+        else if (i === state.picked) b.classList.add('bad');
+      }
+      b.innerHTML = `<div class="hz" style="font-size:18px; font-weight:600;">${o.h}</div>` +
+        ((state.showPy || state.answered) ? `<div style="font-size:12px; color:var(--blue); margin-top:2px;">${o.p}</div>` : '') +
+        (state.answered ? `<div style="font-size:12px; color:var(--text-muted); margin-top:1px;">${o.r}</div>` : '');
+      b.onclick = () => answerDialogue(i);
+      box.appendChild(b);
+    });
+
+    const fb = document.getElementById('dlg-feedback');
+    fb.className = 'feedback';
+    if (state.answered) {
+      const ok = opts[state.picked] && opts[state.picked].ok;
+      fb.classList.add(ok ? 'good' : 'bad');
+      fb.textContent = ok ? '✅ Отличный ответ!' : '❌ Не подходит по смыслу — посмотри правильный вариант выше';
+    } else {
+      fb.textContent = '';
+    }
+    document.getElementById('dlg-score').textContent = state.score ? `Диалогов за сессию: ${state.score}` : '';
+  }
+
+  function answerDialogue(idx) {
+    if (state.answered) return;
+    state.answered = true;
+    state.picked = idx;
+    const o = state.dlg.opts[idx];
+    if (o && o.ok) {
+      state.score += 1;
+      awardXP(12, true);
+      speakZh(o.h, 0.9);
+    } else {
+      awardXP(0, false);
+    }
+    renderDialogue();
+  }
+
+  window.toggleDialoguePy = function () {
+    state.showPy = !state.showPy;
+    playSfx('tap');
+    renderDialogue();
+  };
+  window.speakDialogue = function (rate) {
+    if (state.dlg && state.dlg.item) toggleSpeakZh(state.dlg.item.q, rate);
+  };
+
+  /* =====================================================================
+     ПОРЯДОК СЛОВ И ГРАММАТИЧЕСКИЕ ЛОВУШКИ
+     ===================================================================== */
+  const GRAMMAR_TRAPS = [{"ru": "Я каждый день пью пиво.", "rule": "Время (每天 — «каждый день») в китайском ставится ДО глагола, а не в конце предложения.", "ok": "我每天喝啤酒。", "bad": ["我喝啤酒每天。", "我喝每天啤酒。"]}, {"ru": "Она работает в больнице.", "rule": "Место действия (在医院 — «в больнице») всегда ставится ПЕРЕД глаголом (工作).", "ok": "她在医院工作。", "bad": ["她工作在医院。", "在医院她工作。"]}, {"ru": "Эта еда не слишком острая.", "rule": "«Не слишком / не очень» по-китайски — 不太 (bú tài), а не 不很.", "ok": "这个饭不太辣。", "bad": ["这个饭不很辣。", "这个饭很太不辣。"]}, {"ru": "И папа, и мама у меня врачи.", "rule": "Наречие 都 («все, оба») всегда стоит ПОСЛЕ подлежащего и ПЕРЕД глаголом 是.", "ok": "我爸爸妈妈都是医生。", "bad": ["都我爸爸妈妈是医生。", "我爸爸妈妈是都医生。"]}, {"ru": "Сейчас 2:20 дня.", "rule": "Для обозначения 2 часов и количества используется 两 (liǎng), а не 二 (èr).", "ok": "现在下午两点二十分。", "bad": ["现在下午二点二十分。", "现在两点下午二十分。"]}, {"ru": "У меня нет работы.", "rule": "Глагол 有 («иметь») отрицается ТОЛЬКО частицей 没 (没有), никогда не 不有!", "ok": "我没有工作。", "bad": ["我不有工作。", "我工作没有。"]}, {"ru": "Он живёт в Австралии.", "rule": "С глаголом 住 («жить») предлог места 在 ставится сразу ПОСЛЕ 住: 住在 + место.", "ok": "他住在澳大利亚。", "bad": ["他在澳大利亚住。", "他住澳大利亚在。"]}, {"ru": "У меня двое детей.", "rule": "Перед счётным словом 个 для «двое» всегда используется 两 (两个), а не 二个.", "ok": "我有两个孩子。", "bad": ["我有二个孩子。", "我有孩子两个。"]}, {"ru": "Он мой самый любимый баскетболист.", "rule": "Определение с 的 (我最喜欢的) в китайском всегда идёт ПЕРЕД определяемым существительным.", "ok": "他是我最喜欢的篮球运动员。", "bad": ["他是篮球运动员我最喜欢的。", "他是最我喜欢的篮球运动员。"]}, {"ru": "Мы вместе учим китайский.", "rule": "Слово 一起 («вместе») ставится ПЕРЕД глаголом (学习).", "ok": "我们一起学习汉语。", "bad": ["我们学习汉语一起。", "一起我们汉语学习。"]}, {"ru": "Кем работает твой папа?", "rule": "В китайских вопросах вопросительное слово (什么) остаётся на том же месте, где стоит ответ.", "ok": "你爸爸做什么工作？", "bad": ["什么工作你爸爸做？", "你爸爸工作做什么？"]}, {"ru": "Сегодня 8 октября, четверг.", "rule": "В китайских датах порядок идёт от большего к меньшему: месяц → число → день недели.", "ok": "今天十月八号星期四。", "bad": ["今天星期四八号十月。", "今天八号十月星期四。"]}];
+
+  function startGrammarRound(score) {
+    const item = pickNoRepeat(GRAMMAR_TRAPS, 'grammar');
+    const opts = shuffle([
+      { text: item.ok, ok: true },
+      ...item.bad.map(t => ({ text: t, ok: false }))
+    ]);
+    state = { mode: 'grammar', gram: { item, opts }, answered: false, picked: -1, score };
+    renderGrammar();
+  }
+
+  function renderGrammar() {
+    showScreen('grammar');
+    const { item, opts } = state.gram;
+    document.getElementById('gram-ru').textContent = item.ru;
+    const box = document.getElementById('gram-opts');
+    box.innerHTML = '';
+    opts.forEach((o, i) => {
+      const b = document.createElement('button');
+      b.className = 'read-quiz-opt hz';
+      b.style.fontSize = '19px';
+      if (state.answered) {
+        if (o.ok) b.classList.add('ok');
+        else if (i === state.picked) b.classList.add('bad');
+      }
+      b.textContent = o.text;
+      b.onclick = () => answerGrammar(i);
+      box.appendChild(b);
+    });
+
+    const fb = document.getElementById('gram-feedback');
+    const ruleEl = document.getElementById('gram-rule');
+    fb.className = 'feedback';
+    if (state.answered) {
+      const ok = opts[state.picked] && opts[state.picked].ok;
+      fb.classList.add(ok ? 'good' : 'bad');
+      fb.textContent = ok ? '✅ Верный порядок слов!' : `❌ Правильно: ${item.ok}`;
+      ruleEl.style.display = 'block';
+      ruleEl.innerHTML = `<div class="parts-box-title">🧭 Правило</div><div>${item.rule}</div>`;
+    } else {
+      fb.textContent = '';
+      ruleEl.style.display = 'none';
+    }
+    document.getElementById('gram-score').textContent = state.score ? `Решено за сессию: ${state.score}` : '';
+  }
+
+  function answerGrammar(idx) {
+    if (state.answered) return;
+    state.answered = true;
+    state.picked = idx;
+    const o = state.gram.opts[idx];
+    if (o && o.ok) {
+      state.score += 1;
+      awardXP(12, true);
+      speakZh(o.text, 0.9);
+    } else {
+      awardXP(0, false);
+    }
+    renderGrammar();
+  }
+
+  /* =====================================================================
+     ЭКСПОРТ / ИМПОРТ ПРОГРЕССА (РЕЗЕРВНЫЙ БЭКАП)
+     ===================================================================== */
+  let backupMode = 'export';
+  window.openBackupModal = function (mode) {
+    backupMode = mode;
+    const title = document.getElementById('backup-modal-title');
+    const sub = document.getElementById('backup-modal-sub');
+    const ta = document.getElementById('backup-textarea');
+    const btn = document.getElementById('backup-action-btn');
+    const st = document.getElementById('backup-status');
+    st.textContent = '';
+    if (mode === 'export') {
+      title.textContent = '📤 Бэкап прогресса';
+      sub.textContent = 'Скопируй этот код и сохрани в «Избранном» Telegram, чтобы в любой момент перенести прогресс.';
+      ta.value = JSON.stringify(store);
+      ta.readOnly = true;
+      btn.textContent = '📋 Скопировать код';
+    } else {
+      title.textContent = '📥 Восстановить прогресс';
+      sub.textContent = 'Вставь ранее сохранённый код бэкапа и нажми «Применить».';
+      ta.value = '';
+      ta.readOnly = false;
+      btn.textContent = '✅ Применить';
+    }
+    document.getElementById('backup-modal').classList.add('open');
+    playSfx('tap');
+  };
+  window.closeBackupModal = function () {
+    document.getElementById('backup-modal').classList.remove('open');
+  };
+  window.runBackupAction = function () {
+    const ta = document.getElementById('backup-textarea');
+    const st = document.getElementById('backup-status');
+    if (backupMode === 'export') {
+      ta.select();
+      let ok = false;
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(ta.value);
+          ok = true;
+        }
+      } catch (e) {}
+      if (!ok) {
+        try { ok = document.execCommand('copy'); } catch (e) {}
+      }
+      st.style.color = 'var(--green)';
+      st.textContent = ok ? '✅ Код скопирован в буфер обмена!' : 'Выдели текст выше и скопируй вручную.';
+      playSfx('ok');
+    } else {
+      try {
+        const parsed = JSON.parse((ta.value || '').trim());
+        if (!parsed || typeof parsed !== 'object' || typeof parsed.xp !== 'number') throw new Error('bad');
+        store = { ...store, ...parsed };
+        if (!store.srs || typeof store.srs !== 'object') store.srs = {};
+        if (!store.mistakes || typeof store.mistakes !== 'object') store.mistakes = {};
+        if (!Array.isArray(store.mastered)) store.mastered = [];
+        if (!Array.isArray(store.readTexts)) store.readTexts = [];
+        document.body.classList.toggle('dark', !!store.dark);
+        saveStore();
+        if (currentTab === 'dict') renderDict();
+        st.style.color = 'var(--green)';
+        st.textContent = `✅ Прогресс восстановлен! (XP: ${store.xp}, изучено: ${store.mastered.length})`;
+        playSfx('ok');
+      } catch (e) {
+        st.style.color = 'var(--red)';
+        st.textContent = '❌ Неверный формат кода бэкапа.';
+        playSfx('bad');
+      }
+    }
   };
 
   // Инициализация
