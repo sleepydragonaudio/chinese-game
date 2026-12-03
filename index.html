@@ -1364,6 +1364,96 @@
     }
     .read-quiz-opt.ok { background: var(--green-soft); border-color: var(--green); color: var(--green); }
     .read-quiz-opt.bad { background: var(--red-soft); border-color: var(--red); color: var(--red); }
+
+    /* ---------- Radical Breakdown & Context Boxes ---------- */
+    .parts-box {
+      width: 100%;
+      background: var(--amber-soft);
+      border: 1px solid var(--amber);
+      border-radius: 12px;
+      padding: 8px 11px;
+      margin: 8px 0;
+      text-align: left;
+      font-size: 12px;
+      line-height: 1.45;
+      color: var(--text);
+    }
+    .parts-box-title {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--amber);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin-bottom: 3px;
+    }
+    .parts-row { margin: 2px 0; }
+    .parts-row b { font-size: 15px; color: var(--text); margin-right: 4px; }
+    .write-ctx-box {
+      background: var(--blue-soft);
+      border: 1px solid var(--blue);
+      border-radius: 12px;
+      padding: 9px 11px;
+      margin-bottom: 10px;
+      text-align: left;
+      font-size: 12.5px;
+    }
+    .write-ctx-words {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+    .write-ctx-chip {
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 5px 9px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .nav-btn-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 2px;
+    }
+    .btn-prev {
+      flex: 0 0 auto;
+      background: var(--surface-2);
+      border: 1.5px solid var(--border);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 13px 14px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity 0.15s, transform 0.1s;
+    }
+    .btn-prev:disabled { opacity: 0.4; cursor: default; }
+    .btn-prev:active:not(:disabled) { transform: scale(0.97); }
+    .nav-btn-row .btn-primary { flex: 1; }
+    .vtwins-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .vtwin-card {
+      background: var(--surface-2);
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 10px;
+      font-size: 42px;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      text-align: center;
+      transition: 0.12s;
+    }
+    .vtwin-card:active { transform: scale(0.97); }
+    .vtwin-card.ok { background: var(--green-soft); border-color: var(--green); color: var(--green); }
+    .vtwin-card.bad { background: var(--red-soft); border-color: var(--red); color: var(--red); }
   </style>
 </head>
 <body>
@@ -1411,7 +1501,7 @@
         <div class="topic-chips" id="scope-topics" style="margin-top:0; margin-bottom:8px;"></div>
         <div class="mastery-row">
           <span>Изучено новых слов с доски</span>
-          <span id="mastery-text">0 / 17</span>
+          <span id="mastery-text">0 / 18</span>
         </div>
         <div class="progress-track">
           <div class="progress-fill" id="mastery-bar" style="width: 0%;"></div>
@@ -1434,6 +1524,16 @@
             <span>Интервальное повторение (1 → 3 → 7 → 14 дней) с озвучкой и примерами</span>
           </div>
         </button>
+        <button class="menu-btn" onclick="startGame('batch5')">
+          <div class="menu-icon">🌱</div>
+          <div class="menu-info">
+            <div class="menu-title-row">
+              <strong>16. Учить по 5 слов</strong>
+              <span class="tag-new" style="background:var(--green);">Порциями</span>
+            </div>
+            <span>Мини-цикл на 5 слов: ключи → перевод → пиньинь → пропись по памяти</span>
+          </div>
+        </button>
         <button class="menu-btn" onclick="startGame('writing')">
           <div class="menu-icon">✍️</div>
           <div class="menu-info">
@@ -1446,7 +1546,7 @@
           <div class="menu-info">
             <div class="menu-title-row">
               <strong>15. Чтение (мини-тексты)</strong>
-              <span class="tag-new" id="menu-read-badge" style="background:var(--blue);">0 / 11</span>
+              <span class="tag-new" id="menu-read-badge" style="background:var(--blue);">0 / 12</span>
             </div>
             <span>Короткие тексты только из твоих иероглифов — нажми на слово для подсказки</span>
           </div>
@@ -1533,6 +1633,16 @@
           <div class="menu-info">
             <strong>8. Найди пару</strong>
             <span>Соедини слово с переводом или с пиньинем</span>
+          </div>
+        </button>
+        <button class="menu-btn" onclick="startGame('vtwins')">
+          <div class="menu-icon">🔍</div>
+          <div class="menu-info">
+            <div class="menu-title-row">
+              <strong>17. Двойники (похожие знаки)</strong>
+              <span class="tag-new">Новое</span>
+            </div>
+            <span>Отличай похожие иероглифы (人/入, 天/太, 吃/喝, 做/坐) с разбором черт</span>
           </div>
         </button>
       </div>
@@ -1624,6 +1734,7 @@
           <div class="flash-hz hz" id="flash-hz-back" style="font-size:44px; margin:4px 0;">想</div>
           <div class="flash-py" id="flash-py">xiǎng</div>
           <div class="flash-ru" id="flash-ru">хотеть, хотелось бы</div>
+          <div class="parts-box" id="flash-parts" style="display:none;"></div>
           <div class="flash-example" id="flash-ex" style="display:none;">
             <div class="ex-hz hz" id="flash-ex-hz"></div>
             <div class="ex-py" id="flash-ex-py"></div>
@@ -1636,6 +1747,9 @@
       <button class="srs-rate-btn bad" onclick="rateFlash(0)"><strong>🔄 Забыл</strong><span>снова</span></button>
       <button class="srs-rate-btn mid" onclick="rateFlash(1)"><strong>🤔 Трудно</strong><span id="srs-lbl-mid">+1 дн.</span></button>
       <button class="srs-rate-btn good" onclick="rateFlash(2)"><strong>✅ Легко</strong><span id="srs-lbl-good">+3 дн.</span></button>
+    </div>
+    <div class="btn-row" style="margin-top:4px;">
+      <button class="tool-btn" id="flash-prev-btn" onclick="prevFlash()">← Предыдущая карточка</button>
     </div>
     <div class="score-line" id="flash-score"></div>
   </div>
@@ -1660,7 +1774,10 @@
       <button class="audio-btn secondary" onclick="speakToneWord()">🔊 Подсказка на слух</button>
     </div>
     <div class="feedback" id="tone-feedback"></div>
-    <button class="btn-primary" onclick="nextRound()">Следующее слово ➔</button>
+    <div class="nav-btn-row">
+      <button class="btn-prev" id="prev-btn-tones" onclick="prevRound()">← Назад</button>
+      <button class="btn-primary" onclick="nextRound()">Следующее слово ➔</button>
+    </div>
     <div class="score-line" id="tone-score"></div>
   </div>
 
@@ -1704,7 +1821,10 @@
       <button class="tool-btn" id="slots-speak-btn" onclick="speakSlots()">🔊 Озвучить</button>
       <button class="tool-btn" onclick="resetSlots()">↺ Сбросить</button>
     </div>
-    <button class="btn-primary" onclick="nextRound()">Следующее задание ➔</button>
+    <div class="nav-btn-row">
+      <button class="btn-prev" id="prev-btn-slots" onclick="prevRound()">← Назад</button>
+      <button class="btn-primary" onclick="nextRound()">Следующее задание ➔</button>
+    </div>
     <div class="score-line" id="slots-score"></div>
   </div>
 
@@ -1717,7 +1837,10 @@
       <div class="pairs-col" id="pairs-right"></div>
     </div>
     <div class="feedback" id="pairs-feedback"></div>
-    <button class="btn-primary" onclick="nextRound()">Следующее задание ➔</button>
+    <div class="nav-btn-row">
+      <button class="btn-prev" id="prev-btn-pairs" onclick="prevRound()">← Назад</button>
+      <button class="btn-primary" onclick="nextRound()">Следующее задание ➔</button>
+    </div>
     <div class="score-line" id="pairs-score"></div>
   </div>
 
@@ -1734,7 +1857,10 @@
     </div>
     <div class="cards" id="cards-container"></div>
     <div class="feedback" id="phon-feedback"></div>
-    <button class="btn-primary" onclick="nextRound()">Следующее задание ➔</button>
+    <div class="nav-btn-row">
+      <button class="btn-prev" id="prev-btn-phon" onclick="prevRound()">← Назад</button>
+      <button class="btn-primary" onclick="nextRound()">Следующее задание ➔</button>
+    </div>
     <div class="score-line" id="phon-score"></div>
   </div>
 
@@ -1768,7 +1894,9 @@
       <div class="write-status" id="write-status">Обведи иероглиф по порядку черт</div>
     </div>
     <div class="feedback" id="write-feedback"></div>
+    <div class="write-ctx-box" id="write-ctx-box" style="display:none;"></div>
     <div class="btn-row">
+      <button class="tool-btn" id="prev-btn-writing" onclick="prevRound()">← Назад</button>
       <button class="tool-btn" onclick="restartWriteQuiz()">↺ Заново</button>
       <button class="tool-btn" onclick="nextRound()">Следующий ➔</button>
     </div>
@@ -1797,7 +1925,10 @@
       </div>
       <div class="blitz-opts" id="mistakes-opts"></div>
       <div class="feedback" id="mistakes-feedback"></div>
-      <button class="btn-primary" onclick="nextRound()">Следующее слово ➔</button>
+      <div class="nav-btn-row">
+        <button class="btn-prev" id="prev-btn-mistakes" onclick="prevRound()">← Назад</button>
+        <button class="btn-primary" onclick="nextRound()">Следующее слово ➔</button>
+      </div>
       <div class="score-line" id="mistakes-score"></div>
     </div>
   </div>
@@ -1888,6 +2019,107 @@
     </div>
     <button class="btn-primary" id="read-done-btn" onclick="markReadDone()">✅ Отметить прочитанным (+15 XP)</button>
   </div>
+
+  <!-- ================= MODE 16: BATCH 5 (УЧИТЬ ПО 5 СЛОВ) ================= -->
+  <div id="screen-batch5" style="display:none;">
+    <div class="game-header">16. Учить по 5 слов</div>
+    <div id="batch5-active">
+      <div class="daily-prog-row">
+        <span id="batch5-step-label">Шаг 1 из 15</span>
+        <span id="batch5-phase-label">Этап 1: Знакомство</span>
+      </div>
+      <div class="daily-prog-track"><div class="daily-prog-fill" id="batch5-prog-fill" style="width:10%;"></div></div>
+
+      <div id="batch5-intro-area" style="display:none;">
+        <div class="flashcard flipped" style="min-height:200px; cursor:default; margin-bottom:12px;">
+          <span class="flash-badge" id="b5-intro-num">Слово 1 из 5</span>
+          <div class="flash-hz hz" id="b5-intro-hz" style="font-size:48px; margin:14px 0 4px;">医生</div>
+          <div class="flash-py" id="b5-intro-py">yī shēng</div>
+          <div class="flash-ru" id="b5-intro-ru">врач, доктор</div>
+          <div class="audio-bar" style="margin:6px 0;">
+            <button class="audio-btn" onclick="speakBatch5(0.92)">🔊 Озвучить</button>
+            <button class="audio-btn secondary" onclick="speakBatch5(0.68)">🐢 Медленно</button>
+          </div>
+          <div class="parts-box" id="b5-intro-parts" style="display:none;"></div>
+        </div>
+        <button class="btn-primary" onclick="nextBatch5Step()">Запомнил, дальше ➔</button>
+      </div>
+
+      <div id="batch5-quiz-area" style="display:none;">
+        <div class="audio-bar" id="b5-quiz-audio">
+          <button class="audio-btn" onclick="speakBatch5(0.92)">🔊 Озвучить</button>
+        </div>
+        <div class="blitz-q">
+          <div class="blitz-q-type" id="b5-q-type">Выбери перевод</div>
+          <div class="blitz-q-main hz" id="b5-q-main">医生</div>
+        </div>
+        <div class="blitz-opts" id="b5-opts"></div>
+      </div>
+
+      <div id="batch5-write-area" style="display:none;">
+        <div class="write-card">
+          <div class="write-meta">
+            <span class="write-py" id="b5-w-py">医</span>
+            <span class="write-ru" id="b5-w-ru">медицина</span>
+          </div>
+          <div class="audio-bar" style="margin-bottom:6px; flex-wrap:wrap;">
+            <button class="audio-btn" onclick="speakBatch5(0.92)">🔊 Озвучить</button>
+            <button class="audio-btn secondary" id="b5-outline-btn" onclick="toggleBatch5Outline()">👁️ Контур</button>
+            <button class="audio-btn secondary" onclick="animateBatch5Write()">▶️ Порядок</button>
+          </div>
+          <div class="write-box-wrap">
+            <div class="write-box">
+              <svg class="write-grid-svg" viewBox="0 0 100 100" preserveAspectRatio="none">
+                <line x1="0" y1="50" x2="100" y2="50" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,3" />
+                <line x1="50" y1="0" x2="50" y2="100" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,3" />
+                <line x1="0" y1="0" x2="100" y2="100" stroke="#f1f5f9" stroke-width="0.9" stroke-dasharray="3,3" />
+                <line x1="100" y1="0" x2="0" y2="100" stroke="#f1f5f9" stroke-width="0.9" stroke-dasharray="3,3" />
+              </svg>
+              <div id="b5-hanzi-target" style="position:relative; z-index:2; width:256px; height:256px;"></div>
+            </div>
+          </div>
+          <div class="write-status" id="b5-w-status">Напиши иероглиф по памяти (или включи контур)</div>
+        </div>
+      </div>
+
+      <div class="feedback" id="b5-feedback"></div>
+      <div class="nav-btn-row" id="b5-nav-row" style="display:none;">
+        <button class="btn-prev" id="b5-prev-btn" onclick="prevBatch5Step()">← Назад</button>
+        <button class="btn-primary" id="b5-next-btn" onclick="nextBatch5Step()">Дальше ➔</button>
+      </div>
+    </div>
+
+    <div id="batch5-done" style="display:none;">
+      <div class="blitz-summary">
+        <div style="font-size:38px; margin-bottom:4px;">🌱</div>
+        <div style="font-size:18px; font-weight:800; margin-bottom:4px;">Пятёрка слов закреплена!</div>
+        <div class="blitz-big-score">+30 XP</div>
+        <div id="b5-done-words" style="font-size:13.5px; color:var(--text-muted); line-height:1.5;"></div>
+      </div>
+      <button class="btn-accent" onclick="startBatch5()">🌱 Следующие 5 слов ➔</button>
+    </div>
+  </div>
+
+  <!-- ================= MODE 17: VISUAL TWINS (ДВОЙНИКИ) ================= -->
+  <div id="screen-vtwins" style="display:none;">
+    <div class="game-header">17. Двойники (похожие знаки)</div>
+    <div class="game-sub">Выбери точный иероглиф среди визуально похожих</div>
+    <div class="audio-bar">
+      <button class="audio-btn" onclick="speakVTwin(0.9)">🔊 Озвучить</button>
+    </div>
+    <div class="blitz-q">
+      <div class="blitz-q-type" id="vtwin-py">rù</div>
+      <div class="blitz-q-main ru-q" id="vtwin-ru">входить (вход)</div>
+    </div>
+    <div class="vtwins-grid hz" id="vtwins-grid"></div>
+    <div class="feedback" id="vtwins-feedback"></div>
+    <div class="parts-box" id="vtwins-parts" style="display:none;"></div>
+    <div class="nav-btn-row">
+      <button class="btn-prev" id="prev-btn-vtwins" onclick="prevRound()">← Назад</button>
+      <button class="btn-primary" onclick="nextRound()">Следующее задание ➔</button>
+    </div>
+    <div class="score-line" id="vtwins-score"></div>
+  </div>
 </div>
 
 <!-- ================= BOTTOM NAVIGATION ================= -->
@@ -1924,6 +2156,7 @@
     </div>
     <div style="font-size:11.5px; color:var(--text-muted); font-weight:700; margin-top:4px;">Нажми на иероглиф, чтобы увидеть порядок черт:</div>
     <div class="modal-strokes-row" id="modal-strokes-row"></div>
+    <div class="parts-box" id="modal-parts" style="display:none;"></div>
     <div class="flash-example" id="modal-ex" style="display:none; text-align:left; margin-bottom:12px;">
       <div class="ex-hz hz" id="modal-ex-hz"></div>
       <div class="ex-py" id="modal-ex-py"></div>
@@ -2494,26 +2727,33 @@
      СТРОГО только 183 старых + 23 новых иероглифа с доски!
      ===================================================================== */
   const NEW_VOCAB = [
-    ["东西", "dōng xi", "вещь, предмет", true],
-    ["南部", "nán bù", "южная часть, юг страны", true],
-    ["部", "bù", "часть, отдел, сектор", true],
-    ["食物", "shí wù", "еда, пища, продукты", true],
-    ["吃点", "chī diǎn", "перекусить, поесть немного", true],
-    ["快", "kuài", "быстро, быстрый", true],
-    ["不好吃", "bù hǎo chī", "невкусный", true],
-    ["喝", "hē", "пить, выпивать", true],
-    ["酒", "jiǔ", "алкоголь, вино, спиртное", true],
-    ["酒水", "jiǔ shuǐ", "напитки (алкогольные и др., в меню)", true],
-    ["饮料", "yǐn liào", "напитки (прохладительные, безалкогольные)", true],
-    ["等", "děng", "ждать", true],
-    ["等等", "děng deng", "подождать немного, подожди", true],
-    ["牛奶", "niú nǎi", "молоко", true],
-    ["果汁", "guǒ zhī", "фруктовый сок", true],
-    ["啤酒", "pí jiǔ", "пиво", true],
-    ["伏特加酒", "fú tè jiā jiǔ", "водка", true]
+    ["但是", "dàn shì", "но, однако", true],
+    ["记者", "jì zhě", "журналист", true],
+    ["做", "zuò", "делать, заниматься", true],
+    ["医生", "yī shēng", "врач, доктор", true],
+    ["医院", "yī yuàn", "больница", true],
+    ["都", "dōu", "все, оба", true],
+    ["哪里", "nǎ lǐ", "где? откуда?", true],
+    ["呢", "ne", "а...? (вопросительная частица)", true],
+    ["上海", "shàng hǎi", "Шанхай", true],
+    ["美国", "měi guó", "США, Америка", true],
+    ["知道", "zhī dao", "знать", true],
+    ["真", "zhēn", "действительно, по-настоящему", true],
+    ["酷", "kù", "крутой, классный", true],
+    ["最", "zuì", "самый, больше всего", true],
+    ["篮球", "lán qiú", "баскетбол", true],
+    ["运动", "yùn dòng", "спорт, заниматься спортом", true],
+    ["运动员", "yùn dòng yuán", "спортсмен, атлет", true],
+    ["澳大利亚", "ào dà lì yà", "Австралия", true]
   ];
 
   const OLD_VOCAB = [
+    ["东西", "dōng xi", "вещь, предмет"], ["南部", "nán bù", "южная часть, юг страны"], ["部", "bù", "часть, отдел, сектор"],
+    ["食物", "shí wù", "еда, пища, продукты"], ["吃点", "chī diǎn", "перекусить, поесть немного"], ["快", "kuài", "быстро, быстрый"],
+    ["不好吃", "bù hǎo chī", "невкусный"], ["喝", "hē", "пить, выпивать"], ["酒", "jiǔ", "алкоголь, вино, спиртное"],
+    ["酒水", "jiǔ shuǐ", "напитки (алкогольные и др., в меню)"], ["饮料", "yǐn liào", "напитки (прохладительные, безалкогольные)"],
+    ["等", "děng", "ждать"], ["等等", "děng deng", "подождать немного, подожди"], ["牛奶", "niú nǎi", "молоко"],
+    ["果汁", "guǒ zhī", "фруктовый сок"], ["啤酒", "pí jiǔ", "пиво"], ["伏特加酒", "fú tè jiā jiǔ", "водка"],
     ["吃", "chī", "есть, кушать"], ["好吃", "hǎo chī", "вкусный"], ["吃饭", "chī fàn", "есть, принимать пищу"],
     ["饭", "fàn", "еда, пища; варёный рис"], ["米饭", "mǐ fàn", "варёный рис (блюдо)"],
     ["咖啡", "kā fēi", "кофе"], ["咖啡馆", "kā fēi guǎn", "кафе, кофейня"],
@@ -2534,7 +2774,7 @@
     ["在一起", "zài yī qǐ", "вместе"], ["一起", "yī qǐ", "вместе (кратко)"], ["走路", "zǒu lù", "гулять, идти пешком"],
     ["路", "lù", "путь, дорога"], ["跳舞", "tiào wǔ", "танцевать"], ["兆", "zhào", "миллион (мега-); триллион (трад.)"],
     ["叫", "jiào", "звать(ся)"], ["什么", "shén me", "что? какой?"], ["名字", "míng zi", "имя"],
-    ["汉字", "hàn zì", "иероглиф"], ["多少", "duō shǎo", "сколько"], ["岁", "suì", "лет (о возрасте)"],
+    ["汉字", "hàn zì", "иероглиф"], ["多少", "duō shao", "сколько"], ["岁", "suì", "лет (о возрасте)"],
     ["哪", "nǎ", "какой? который?"], ["国", "guó", "страна"], ["人", "rén", "человек"],
     ["俄罗斯", "é luó sī", "Россия"], ["俄语", "é yǔ", "русский язык"], ["英语", "yīng yǔ", "английский язык"],
     ["汉语", "hàn yǔ", "китайский язык"], ["老师", "lǎo shī", "учитель"], ["学生", "xué sheng", "ученик, студент"],
@@ -2583,18 +2823,36 @@
      Формат: [иероглифы с пробелами, пиньинь, перевод, флаг ('x' = не для order), isNew]
      ===================================================================== */
   const NEW_SENTENCES = [
-    ["俄罗斯 的 南部 很 温暖。", "é luó sī de nán bù hěn wēn nuǎn", "В южной части России очень тепло.", "", true],
-    ["我 想 吃点 东西。", "wǒ xiǎng chī diǎn dōng xi", "Я хочу немного перекусить.", "", true],
-    ["这个 食物 很 好吃！", "zhè ge shí wù hěn hǎo chī", "Эта еда очень вкусная!", "", true],
-    ["这个 饭 不好吃，太 淡 了。", "zhè ge fàn bù hǎo chī tài dàn le", "Эта еда невкусная, слишком пресная.", "", true],
-    ["你 想 喝 什么 饮料？", "nǐ xiǎng hē shén me yǐn liào", "Какой напиток ты хочешь выпить?", "", true],
-    ["我 早上 喜欢 喝 牛奶 和 咖啡。", "wǒ zǎo shang xǐ huan hē niú nǎi hé kā fēi", "Утром я люблю пить молоко и кофе.", "", true],
-    ["她 喜欢 喝 甜 果汁。", "tā xǐ huan hē tián guǒ zhī", "Она любит пить сладкий сок.", "", true],
-    ["商店 有 啤酒 和 伏特加酒 吗？", "shāng diàn yǒu pí jiǔ hé fú tè jiā jiǔ ma", "В магазине есть пиво и водка?", "", true],
-    ["我 不 喝 酒，我 喝 茶 和 水。", "wǒ bù hē jiǔ wǒ hē chá hé shuǐ", "Я не пью алкоголь, я пью чай и воду.", "", true],
-    ["我 等等 你，你 快 来！", "wǒ děng deng nǐ nǐ kuài lái", "Я подожду тебя, приходи быстрее!", "", true],
-    ["请问，这里 有 什么 酒水？", "qǐng wèn zhè lǐ yǒu shén me jiǔ shuǐ", "Скажите, пожалуйста, какие здесь есть напитки?", "", true],
-    ["他 走路 很 快。", "tā zǒu lù hěn kuài", "Он ходит очень быстро.", "", true]
+    ["我 弟弟 是 学生，但是 我 妹妹 是 记者。", "wǒ dì di shì xué sheng dàn shì wǒ mèi mei shì jì zhě", "Мой младший брат — студент, но моя младшая сестра — журналист.", "", true],
+    ["你 爸爸 做 什么 工作？", "nǐ bà ba zuò shén me gōng zuò", "Кем работает твой папа?", "", true],
+    ["他 是 医生。", "tā shì yī shēng", "Он врач.", "", true],
+    ["你 妈妈 在 哪里 工作？", "nǐ mā ma zài nǎ lǐ gōng zuò", "Где работает твоя мама?", "", true],
+    ["她 在 医院 工作。", "tā zài yī yuàn gōng zuò", "Она работает в больнице.", "", true],
+    ["我 爸爸 妈妈 都 是 医生。", "wǒ bà ba mā ma dōu shì yī shēng", "И папа, и мама у меня врачи.", "", true],
+    ["我 每天 喝 啤酒。", "wǒ měi tiān hē pí jiǔ", "Я каждый день пью пиво.", "", true],
+    ["他 是 哪里 人？", "tā shì nǎ lǐ rén", "Откуда он родом?", "", true],
+    ["他 是 上海 人，但是 他 现在 住 在 美国。", "tā shì shàng hǎi rén dàn shì tā xiàn zài zhù zài měi guó", "Он из Шанхая, но сейчас живёт в США.", "", true],
+    ["我 不 知道。", "wǒ bù zhī dao", "Я не знаю.", "", true],
+    ["他 真 高，也 很 帅，很 酷！", "tā zhēn gāo yě hěn shuài hěn kù", "Он действительно высокий, красивый и очень крутой!", "", true],
+    ["他 是 我 最 喜欢 的 篮球 运动员。", "tā shì wǒ zuì xǐ huan de lán qiú yùn dòng yuán", "Он мой любимый баскетболист.", "", true],
+    ["他 住 在 哪里？他 住 在 澳大利亚。", "tā zhù zài nǎ lǐ tā zhù zài ào dà lì yà", "Где он живёт? Он живёт в Австралии.", "", true],
+    ["你 喜欢 运动 吗？", "nǐ xǐ huan yùn dòng ma", "Тебе нравится спорт?", "", true],
+    ["我 是 俄罗斯 人，你 呢？", "wǒ shì é luó sī rén nǐ ne", "Я из России, а ты?", "", true]
+  ];
+
+  const PREV3_NEW_SENTENCES = [
+    ["俄罗斯 的 南部 很 温暖。", "é luó sī de nán bù hěn wēn nuǎn", "В южной части России очень тепло.", "", false],
+    ["我 想 吃点 东西。", "wǒ xiǎng chī diǎn dōng xi", "Я хочу немного перекусить.", "", false],
+    ["这个 食物 很 好吃！", "zhè ge shí wù hěn hǎo chī", "Эта еда очень вкусная!", "", false],
+    ["这个 饭 不好吃，太 淡 了。", "zhè ge fàn bù hǎo chī tài dàn le", "Эта еда невкусная, слишком пресная.", "", false],
+    ["你 想 喝 什么 饮料？", "nǐ xiǎng hē shén me yǐn liào", "Какой напиток ты хочешь выпить?", "", false],
+    ["我 早上 喜欢 喝 牛奶 和 咖啡。", "wǒ zǎo shang xǐ huan hē niú nǎi hé kā fēi", "Утром я люблю пить молоко и кофе.", "", false],
+    ["她 喜欢 喝 甜 果汁。", "tā xǐ huan hē tián guǒ zhī", "Она любит пить сладкий сок.", "", false],
+    ["商店 有 啤酒 和 伏特加酒 吗？", "shāng diàn yǒu pí jiǔ hé fú tè jiā jiǔ ma", "В магазине есть пиво и водка?", "", false],
+    ["我 不 喝 酒，我 喝 茶 和 水。", "wǒ bù hē jiǔ wǒ hē chá hé shuǐ", "Я не пью алкоголь, я пью чай и воду.", "", false],
+    ["我 等等 你，你 快 来！", "wǒ děng deng nǐ nǐ kuài lái", "Я подожду тебя, приходи быстрее!", "", false],
+    ["请问，这里 有 什么 酒水？", "qǐng wèn zhè lǐ yǒu shén me jiǔ shuǐ", "Скажите, пожалуйста, какие здесь есть напитки?", "", false],
+    ["他 走路 很 快。", "tā zǒu lù hěn kuài", "Он ходит очень быстро.", "", false]
   ];
 
   const PREV2_NEW_SENTENCES = [
@@ -2760,7 +3018,7 @@
     ["昨天 下 雨 了。", "zuó tiān xià yǔ le", "Вчера шёл дождь."]
   ].map(s => [s[0], s[1], s[2], s[3] || "", false]);
 
-  const SENTENCES = [...NEW_SENTENCES, ...PREV2_NEW_SENTENCES, ...PREV_NEW_SENTENCES, ...OLD_SENTENCES];
+  const SENTENCES = [...NEW_SENTENCES, ...PREV3_NEW_SENTENCES, ...PREV2_NEW_SENTENCES, ...PREV_NEW_SENTENCES, ...OLD_SENTENCES];
 
   const PUNCT_RE = /^[，。！？、]$/;
   function parseSentence([h, p, ru, flag, isNew]) {
@@ -2794,7 +3052,7 @@
     { id: 'intro', label: '🗺️ Места и фразы' },
     { id: 'desc', label: '✨ Описания' }
   ];
-  const WORD_TOPIC = {"想": "actions", "回": "actions", "回来": "actions", "听": "actions", "学习": "actions", "休息": "actions", "会": "actions", "见": "actions", "观察": "actions", "写": "actions", "打字": "actions", "坐": "actions", "开": "actions", "行": "actions", "入口": "actions", "出口": "actions", "走路": "actions", "路": "actions", "跳舞": "actions", "叫": "actions", "汉字": "actions", "老师": "actions", "学生": "actions", "数学": "actions", "数学家": "actions", "有": "actions", "没有": "actions", "住": "actions", "喜欢": "actions", "爱": "actions", "要": "actions", "说": "actions", "来": "actions", "去": "actions", "出去": "actions", "走": "actions", "工作": "actions", "活着": "actions", "喵喵叫": "actions", "走走": "actions", "兆": "time", "多少": "time", "岁": "time", "年": "time", "月": "time", "号": "time", "生日": "time", "几": "time", "今天": "time", "昨天": "time", "前天": "time", "明天": "time", "后天": "time", "早上": "time", "上午": "time", "中午": "time", "下午": "time", "傍晚": "time", "晚上": "time", "深夜": "time", "凌晨": "time", "午夜": "time", "现在": "time", "星期": "time", "星期天": "time", "点": "time", "分": "time", "刻": "time", "半": "time", "差": "time", "两": "time", "第一": "time", "每": "time", "次": "time", "朋友": "family", "在一起": "family", "一起": "family", "人": "family", "大家": "family", "家": "family", "谁": "family", "他们": "family", "猫": "family", "狗": "family", "父母": "family", "爸爸": "family", "妈妈": "family", "父亲": "family", "母亲": "family", "哥哥": "family", "弟弟": "family", "姐姐": "family", "妹妹": "family", "丈夫": "family", "妻子": "family", "孩子": "family", "儿子": "family", "女儿": "family", "爷爷": "family", "奶奶": "family", "外公": "family", "外婆": "family", "我们": "family", "你们": "family", "一个人": "family", "谁的": "family", "水": "food", "城市": "weather", "天气": "weather", "热": "weather", "温暖": "weather", "冷": "weather", "凉爽": "weather", "多云": "weather", "晴天": "weather", "阴天": "weather", "雪": "weather", "雨": "weather", "风": "weather", "雾": "weather", "茶": "food", "一点点": "intro", "什么": "intro", "名字": "intro", "哪": "intro", "国": "intro", "俄罗斯": "intro", "俄语": "intro", "英语": "intro", "汉语": "intro", "再见": "intro", "您好": "intro", "晚安": "intro", "好梦": "intro", "可以": "intro", "也": "intro", "请问": "intro", "这": "intro", "和": "intro", "对": "intro", "或者": "intro", "中国": "intro", "英国": "intro", "对不对": "intro", "大": "desc", "小": "desc", "很": "desc", "高": "desc", "矮": "desc", "坏": "desc", "帅": "desc", "漂亮": "desc", "年轻": "desc", "老": "desc", "高兴": "desc", "快乐": "desc", "非常": "desc", "可笑": "desc", "美": "desc", "吃": "food", "好吃": "food", "吃饭": "food", "饭": "food", "米饭": "food", "咖啡": "food", "咖啡馆": "food", "辣": "food", "酸": "food", "咸": "food", "甜": "food", "甜蜜": "food", "苦": "food", "淡": "food", "搜索": "actions", "找": "actions", "消防员": "actions", "商店": "intro", "北京": "intro", "东": "intro", "西": "intro", "南": "intro", "北": "intro", "地区": "intro", "不太": "intro", "完全": "intro", "火": "weather", "烟花": "weather", "东西": "intro", "南部": "intro", "部": "intro", "食物": "food", "吃点": "food", "不好吃": "food", "喝": "food", "酒": "food", "酒水": "food", "饮料": "food", "牛奶": "food", "果汁": "food", "啤酒": "food", "伏特加酒": "food", "快": "desc", "等": "actions", "等等": "actions"};
+  const WORD_TOPIC = {"想": "actions", "回": "actions", "回来": "actions", "听": "actions", "学习": "actions", "休息": "actions", "会": "actions", "见": "actions", "观察": "actions", "写": "actions", "打字": "actions", "坐": "actions", "开": "actions", "行": "actions", "入口": "actions", "出口": "actions", "走路": "actions", "路": "actions", "跳舞": "actions", "叫": "actions", "汉字": "actions", "老师": "actions", "学生": "actions", "数学": "actions", "数学家": "actions", "有": "actions", "没有": "actions", "住": "actions", "喜欢": "actions", "爱": "actions", "要": "actions", "说": "actions", "来": "actions", "去": "actions", "出去": "actions", "走": "actions", "工作": "actions", "活着": "actions", "喵喵叫": "actions", "走走": "actions", "兆": "time", "多少": "time", "岁": "time", "年": "time", "月": "time", "号": "time", "生日": "time", "几": "time", "今天": "time", "昨天": "time", "前天": "time", "明天": "time", "后天": "time", "早上": "time", "上午": "time", "中午": "time", "下午": "time", "傍晚": "time", "晚上": "time", "深夜": "time", "凌晨": "time", "午夜": "time", "现在": "time", "星期": "time", "星期天": "time", "点": "time", "分": "time", "刻": "time", "半": "time", "差": "time", "两": "time", "第一": "time", "每": "time", "次": "time", "朋友": "family", "在一起": "family", "一起": "family", "人": "family", "大家": "family", "家": "family", "谁": "family", "他们": "family", "猫": "family", "狗": "family", "父母": "family", "爸爸": "family", "妈妈": "family", "父亲": "family", "母亲": "family", "哥哥": "family", "弟弟": "family", "姐姐": "family", "妹妹": "family", "丈夫": "family", "妻子": "family", "孩子": "family", "儿子": "family", "女儿": "family", "爷爷": "family", "奶奶": "family", "外公": "family", "外婆": "family", "我们": "family", "你们": "family", "一个人": "family", "谁的": "family", "水": "food", "城市": "weather", "天气": "weather", "热": "weather", "温暖": "weather", "冷": "weather", "凉爽": "weather", "多云": "weather", "晴天": "weather", "阴天": "weather", "雪": "weather", "雨": "weather", "风": "weather", "雾": "weather", "茶": "food", "一点点": "intro", "什么": "intro", "名字": "intro", "哪": "intro", "国": "intro", "俄罗斯": "intro", "俄语": "intro", "英语": "intro", "汉语": "intro", "再见": "intro", "您好": "intro", "晚安": "intro", "好梦": "intro", "可以": "intro", "也": "intro", "请问": "intro", "这": "intro", "和": "intro", "对": "intro", "或者": "intro", "中国": "intro", "英国": "intro", "对不对": "intro", "大": "desc", "小": "desc", "很": "desc", "高": "desc", "矮": "desc", "坏": "desc", "帅": "desc", "漂亮": "desc", "年轻": "desc", "老": "desc", "高兴": "desc", "快乐": "desc", "非常": "desc", "可笑": "desc", "美": "desc", "吃": "food", "好吃": "food", "吃饭": "food", "饭": "food", "米饭": "food", "咖啡": "food", "咖啡馆": "food", "辣": "food", "酸": "food", "咸": "food", "甜": "food", "甜蜜": "food", "苦": "food", "淡": "food", "搜索": "actions", "找": "actions", "消防员": "actions", "商店": "intro", "北京": "intro", "东": "intro", "西": "intro", "南": "intro", "北": "intro", "地区": "intro", "不太": "intro", "完全": "intro", "火": "weather", "烟花": "weather", "东西": "intro", "南部": "intro", "部": "intro", "食物": "food", "吃点": "food", "不好吃": "food", "喝": "food", "酒": "food", "酒水": "food", "饮料": "food", "牛奶": "food", "果汁": "food", "啤酒": "food", "伏特加酒": "food", "快": "desc", "等": "actions", "等等": "actions", "但是": "intro", "都": "intro", "哪里": "intro", "呢": "intro", "上海": "intro", "美国": "intro", "澳大利亚": "intro", "医院": "intro", "记者": "actions", "做": "actions", "医生": "actions", "知道": "actions", "篮球": "actions", "运动": "actions", "运动员": "actions", "真": "desc", "酷": "desc", "最": "desc"};
   function getWordTopic(hz) { return WORD_TOPIC[hz] || 'intro'; }
   function sentenceMatchesTopic(s, topicId) {
     if (!topicId || topicId === 'all') return true;
@@ -2899,6 +3157,7 @@
   }
 
   const hardCombos = [
+    "dàn shì", "jì zhě", "yī shēng", "yī yuàn", "shàng hǎi", "zhī dào", "lán qiú", "yùn dòng yuán", "ào dà lì yà",
     "dōng xi", "nán bù", "shí wù", "yǐn liào", "niú nǎi", "guǒ zhī", "pí jiǔ", "jiǔ shuǐ", "děng deng",
     "kā fēi guǎn", "sōu suǒ", "shāng diàn", "běi jīng", "dì qū", "tián mì", "wán quán", "xiāo fáng yuán", "yān huā", "hǎo chī", "mǐ fàn", "bú tài",
     "xué xí", "xiū xi", "guān chá", "dǎ zì", "rù kǒu", "chū kǒu", "péng you",
@@ -2936,6 +3195,22 @@
   /* =====================================================================
      СОСТОЯНИЕ ПРИЛОЖЕНИЯ
      ===================================================================== */
+  const HANZI_PARTS = {"但": "亻 человек + 旦 рассвет → человек видит рассвет, но/однако всё ещё ждёт", "记": "讠 речь + 己 сам → записать слова для себя, запомнить", "做": "亻 человек + 故 причина/дело → человек делает дело", "医": "匚 ящик + 矢 стрела → ящик со стрелами и инструментами лекаря (медицина)", "院": "阝 холм/стена + 完 целый → огороженный двор, учреждение (больница)", "都": "者 человек + 阝 город → все жители города (все, оба)", "呢": "口 рот + 尼 звук ní → разговорная частица «а ты?»", "海": "氵 вода + 每 каждый → вся вода вместе = море", "知": "矢 стрела + 口 рот → слово летит точно как стрела = знать", "道": "辶 дорога + 首 голова → путь, куда идёшь головой вперёд (в «знать»)", "真": "十 десять + 目 глаз + 八 → проверить десятью глазами = настоящий, действительно", "酷": "酉 вино + 告 говорить → крепкий, как выдержанное вино = крутой", "最": "曰/日 солнце + 取 брать → забирать лучшее под солнцем = самый", "篮": "⺮ бамбук + 监 наблюдать (снизу 皿 посуда) → плетёная бамбуковая корзина", "球": "王/玉 нефрит + 求 искать → круглый, как нефритовый шар = мяч", "运": "辶 движение + 云 облако → двигаться легко как облако (спорт, удача)", "动": "云 облако + 力 сила → сила приводит в движение", "澳": "氵 вода + 奥 глубокий → глубокая бухта (1-й слог Австралии)", "亚": "симметричная форма → второй, Азия (4-й слог Австралии)", "吃": "口 рот + 乞 просить → ртом просить еду = есть, кушать", "饭": "饣 еда + 反 звук fǎn → пища, варёный рис", "米": "зерно, рассыпанное крест-накрест → рис", "咖": "口 рот + 加 звук jiā → фонетический знак для «кофе»", "啡": "口 рот + 非 звук fēi → второй знак для «кофе»", "馆": "饣 еда + 官 зал → заведение с едой (кафе)", "搜": "扌 рука + 叟 старик → шарить рукой в поисках = поиск", "找": "扌 рука + 戈 копьё → искать рукой", "商": "торговый шатёр с 口 внутри → торговля (в «магазин»)", "店": "广 навес + 占 занимать → место под навесом = лавка, магазин", "北": "два человека спиной друг к другу → север (спиной к южному солнцу)", "京": "высокая башня на холме → столица (Пекин)", "东": "солнце 日 встаёт за деревом 木 → восток", "西": "птица в гнезде на закате → запад", "南": "тёплый шатёр с зеленью → юг", "地": "土 земля + 也 звук → земля, территория", "区": "匚 ограда + ㄨ крест внутри → выделенная зона, район", "辣": "辛 горечь + 束 пучок → жгучий, острый вкус", "酸": "酉 сосуд для брожения + 夋 → перебродивший, кислый", "咸": "戊 оружие + 口 рот → щиплет рот = солёный", "甜": "舌 язык + 甘 сладкий → языку сладко = сладкий", "蜜": "宀 крыша + 必 + 虫 насекомое → то, что делают пчёлы под крышей = мёд", "苦": "艹 трава + 古 старый → старая полынная трава = горький", "淡": "氵 вода + 炎 двойной огонь → вода разбавила жар = пресный", "太": "大 большой + 丶 точка снизу → ещё больше большого = слишком", "完": "宀 крыша + 元 начало → дом достроен под крышу = полностью", "全": "人 человек + 王 царь → всё целиком, весь", "火": "языки пламени вверх → огонь", "消": "氵 вода + 肖 → вода тушит огонь (в «пожарный»)", "防": "阝 насыпь + 方 сторона → преграда, защита (в «пожарный»)", "员": "口 рот + 贝 ракушка/монета → сотрудник, работник", "烟": "火 огонь + 因 причина → то, что идёт от огня = дым", "花": "艹 трава + 化 превращаться → распустившийся цветок", "部": "立 + 口 + 阝 город → часть, отдел, сектор", "食": "人 крыша + 良 хороший → хорошая пища, еда", "物": "牜 бык + 勿 → изначально скот, сейчас — вещь, предмет", "快": "忄 сердце + 夬 → быстрый, радостный", "喝": "口 рот + 曷 → пить ртом (сравн. с 吃)", "酒": "氵 вода + 酉 сосуд → напиток в кувшине = алкоголь, вино", "饮": "饣 еда/питьё + 欠 открытый рот → пить (в «напитки»)", "料": "米 рис + 斗 ковш → отмеривать материал/ингредиенты", "等": "⺮ бамбук + 寺 храм → бамбуковые таблички по порядку; ждать", "牛": "голова быка с рогами → корова, бык", "奶": "女 женщина + 乃 → молоко; бабушка", "果": "田 плод на дереве 木 → фрукт", "汁": "氵 вода + 十 десять → выжатая жидкость, сок", "啤": "口 рот + 卑 звук bēi → фонетический знак «пиво»", "伏": "亻 человек + 犬 собака → затаиться (1-й слог «водка»)", "特": "牜 бык + 寺 → особенный, выдающийся (2-й слог «водка»)", "加": "力 сила + 口 рот → добавить силу/слово = прибавлять", "想": "相 образ + 心 сердце → держать образ в сердце = хотеть, думать", "回": "маленький квадрат внутри большого → вернуться по кругу", "听": "口 рот + 斤 звук → слушать", "休": "亻 человек + 木 дерево → человек прислонился к дереву = отдыхать", "息": "自 нос + 心 сердце → спокойное дыхание и сердце = покой, отдых", "会": "人 крыша + 云 облако → собраться вместе; уметь", "写": "冖 крыша + 与 → писать", "打": "扌 рука + 丁 гвоздь → бить рукой; печатать", "坐": "два человека 人人 на земле 土 → сидеть", "朋": "два месяца 月月 рядом → неразлучные друзья", "友": "рука 又 + рука → протянуть руку другу", "路": "足 нога + 各 каждый → куда идёт нога = дорога", "跳": "足 нога + 兆 → прыгать (в «танцевать»)", "好": "女 женщина + 子 ребёнок → хорошо, добрый", "家": "宀 крыша + 豕 свинья → хозяйство под крышей = дом, семья", "明": "日 солнце + 月 луна → светлый, ясный (завтра)", "晴": "日 солнце + 青 синий → ясное синее небо", "阴": "阝 склон + 月 луна → теневая сторона, пасмурно", "暖": "日 солнце + 爰 → согретый солнцем = тёплый", "冷": "冫 лёд + 令 → ледяной, холодно", "凉": "冫 лёд + 京 → прохладный", "茶": "艹 трава + 人 человек + 木 дерево → человек среди деревьев собирает чай", "住": "亻 человек + 主 хозяин → человек-хозяин дома = жить", "国": "囗 границы + 玉 нефрит/царь → страна в границах", "入": "правая черта выше левой → входить (сравн. с 人)", "人": "левая черта выше правой → шагающий человек", "在": "левая черта + 土 земля → находиться на месте (не путать с 仕!)"};
+  const VISUAL_TWINS = [["人", "入", "八", "大"], ["大", "天", "太", "夫"], ["日", "月", "明", "早"], ["吃", "喝", "叫", "听"], ["做", "坐", "住", "作"], ["找", "我", "打", "搜"], ["米", "来", "水", "火"], ["牛", "午", "年", "半"], ["地", "他", "她", "也"], ["国", "回", "口", "区"], ["妈", "妹", "姐", "奶"], ["爸", "爷", "哥", "弟"], ["冷", "凉", "凌", "淡"], ["晴", "明", "晚", "昨"], ["酒", "酸", "淡", "海"], ["饭", "饮", "馆", "食"], ["医", "区", "回", "国"], ["都", "部", "哪", "院"], ["知", "和", "利", "物"], ["真", "最", "是", "星"], ["篮", "等", "笑", "第"], ["运", "动", "道", "这"]];
+
+  function buildPartsHtml(text) {
+    if (!text) return '';
+    const seen = new Set();
+    const rows = [];
+    for (const ch of [...text]) {
+      if (seen.has(ch) || !HANZI_PARTS[ch]) continue;
+      seen.add(ch);
+      rows.push(`<div class="parts-row"><b class="hz">${ch}</b> — ${HANZI_PARTS[ch]}</div>`);
+    }
+    if (!rows.length) return '';
+    return `<div class="parts-box-title">🧩 Разбор на ключи</div>${rows.join('')}`;
+  }
+
   let state = { mode: 'menu', score: 0 };
   let lastPick = {};
   let blitzInterval = null;
@@ -3063,7 +3338,7 @@
   }
 
   function showScreen(name) {
-    ['menu', 'daily', 'flashcards', 'tones', 'blitz', 'slots', 'pairs', 'phonetics', 'writing', 'mistakes', 'reading'].forEach(n => {
+    ['menu', 'daily', 'flashcards', 'tones', 'blitz', 'slots', 'pairs', 'phonetics', 'writing', 'mistakes', 'reading', 'batch5', 'vtwins'].forEach(n => {
       document.getElementById('screen-' + n).style.display = n === name ? 'block' : 'none';
     });
     const inGame = name !== 'menu';
@@ -3136,6 +3411,14 @@
     if (lg) lg.textContent = `+${goodDays} дн.`;
     document.getElementById('flash-sub').textContent = state.flipped ? 'Оцени, насколько хорошо ты помнишь слово' : 'Нажми на карточку, чтобы перевернуть';
 
+    const partsEl = document.getElementById('flash-parts');
+    if (partsEl) {
+      const pHtml = buildPartsHtml(hz);
+      partsEl.style.display = pHtml ? 'block' : 'none';
+      partsEl.innerHTML = pHtml;
+    }
+    const prevBtn = document.getElementById('flash-prev-btn');
+    if (prevBtn) prevBtn.disabled = !(state.hist && state.hist.length > 0);
     // Подбираем пример предложения, содержащего это слово
     const ex = PARSED.find(s => s.fullH.includes(hz));
     const exBox = document.getElementById('flash-ex');
@@ -3175,8 +3458,19 @@
       playSfx('bad');
       haptic('bad');
     }
+    if (!state.hist) state.hist = [];
+    state.hist.push(state.idx);
+    if (state.hist.length > 30) state.hist.shift();
     state.idx = (state.idx + 1) % state.deck.length;
     state.flipped = false;
+    renderFlash();
+  };
+  window.prevFlash = function () {
+    if (!state.hist || !state.hist.length) return;
+    stopZhAudio();
+    state.idx = state.hist.pop();
+    state.flipped = false;
+    playSfx('tap');
     renderFlash();
   };
 
@@ -3613,17 +3907,63 @@
     writing: { kind: 'writing' },
     dictation: { kind: 'slots', title: '13. Аудио-диктант', sub: 'Прослушай фразу и собери её из иероглифов (без пиньиня!)', build: buildDictation },
     mistakes: { kind: 'mistakes' },
-    reading: { kind: 'reading' }
+    reading: { kind: 'reading' },
+    batch5: { kind: 'batch5' },
+    vtwins: { kind: 'vtwins' }
+  };
+
+  let roundHistory = [];
+
+  function updatePrevButtons() {
+    const canPrev = roundHistory.length > 0;
+    ['tones', 'slots', 'pairs', 'phon', 'writing', 'mistakes', 'vtwins'].forEach(k => {
+      const b = document.getElementById('prev-btn-' + k);
+      if (b) b.disabled = !canPrev;
+    });
+  }
+
+  function pushCurrentToHistory() {
+    if (!state || !state.mode || state.mode === 'menu') return;
+    const def = MODES[state.mode];
+    if (!def) return;
+    if (['tones', 'slots', 'pairs', 'phon', 'writing', 'mistakes', 'vtwins'].includes(def.kind)) {
+      if (state.task || state.cards || state.item || state.vtwin) {
+        roundHistory.push(state);
+        if (roundHistory.length > 15) roundHistory.shift();
+      }
+    }
+  }
+
+  window.prevRound = function () {
+    if (!roundHistory.length) return;
+    stopZhAudio();
+    playSfx('tap');
+    const prev = roundHistory.pop();
+    const curScore = state.score || 0;
+    state = { ...prev, score: Math.max(prev.score || 0, curScore) };
+    const def = MODES[state.mode];
+    if (!def) return;
+    if (def.kind === 'tones') renderTones();
+    else if (def.kind === 'slots') renderSlots(def);
+    else if (def.kind === 'pairs') renderPairs();
+    else if (def.kind === 'phon') renderPhon(def);
+    else if (def.kind === 'writing') { showScreen('writing'); renderWriteUI(); initHanziWriter(); }
+    else if (def.kind === 'mistakes') { showScreen('mistakes'); if (state.item) renderMistakeQ(); }
+    else if (def.kind === 'vtwins') renderVTwin();
+    updatePrevButtons();
   };
 
   window.startGame = function (mode) {
+    stopZhAudio();
     clearInterval(blitzInterval);
     blitzInterval = null;
+    roundHistory = [];
     playSfx('tap');
     if (mode === 'flashcards') return startFlashcards();
     if (mode === 'blitz') return startBlitz();
     if (mode === 'daily') return startDailyWorkout();
     if (mode === 'reading') return startReading();
+    if (mode === 'batch5') return startBatch5();
     state = { mode, score: 0 };
     window.nextRound();
   };
@@ -3632,22 +3972,26 @@
     stopZhAudio();
     const def = MODES[state.mode];
     if (!def) return;
+    pushCurrentToHistory();
     const score = state.score || 0;
     if (def.kind === 'tones') {
       state = { mode: 'tones', task: buildToneRound(), score };
       renderTones();
+      updatePrevButtons();
       return;
     }
     if (def.kind === 'slots') {
       const task = def.build();
       state = { mode: state.mode, task, slots: task.answer.map(() => null), hint: false, solved: false, score };
       renderSlots(def);
+      updatePrevButtons();
       if (task.isDictation) setTimeout(() => speakZh(task.reveal.h, 0.85), 200);
       return;
     }
     if (def.kind === 'pairs') {
       state = { mode: 'pairs', task: def.build(), solved: false, score };
       renderPairs();
+      updatePrevButtons();
       return;
     }
     if (def.kind === 'phon') {
@@ -3667,15 +4011,23 @@
       const targetIdx = rand(cards.length);
       state = { mode: state.mode, cards, targetIdx, answered: false, pickedIdx: -1, score };
       renderPhon(def);
+      updatePrevButtons();
       if (store.phonMode === 'quiz') setTimeout(() => speakPhonTarget(0.92), 180);
       return;
     }
     if (def.kind === 'writing') {
       startWriteRound(score);
+      updatePrevButtons();
       return;
     }
     if (def.kind === 'mistakes') {
       startMistakesRound(score);
+      updatePrevButtons();
+      return;
+    }
+    if (def.kind === 'vtwins') {
+      startVTwinRound(score);
+      updatePrevButtons();
     }
   };
 
@@ -4039,25 +4391,27 @@
   /* =====================================================================
      РЕЖИМ 12: ПРОПИСИ (HANZI WRITER — ПОРЯДОК И НАПРАВЛЕНИЕ ЧЕРТ)
      ===================================================================== */
-  const CHAR_MEANING = {"一": "один", "七": "семь", "丈": "муж (из слова «муж»)", "三": "три", "上": "верх; до (утро / первая половина дня)", "下": "низ; идти (о дожде, снеге); после полудня", "不": "не, нет", "个": "счётное слово (штука, человек)", "中": "середина; Китай; полдень", "么": "вопросительный суффикс (из слова «что»)", "乐": "радость (из слова «счастливый»)", "九": "девять", "习": "учить, практиковать (из слова «учиться»)", "了": "частица завершённости действия", "二": "два (цифра)", "云": "облако (из слова «облачно»)", "五": "пять", "亮": "яркий (из слова «красивая»)", "亲": "родной (из слов «отец», «мать»)", "什": "что (из слова «что? какой?»)", "今": "нынешний (из слова «сегодня»)", "他": "он", "以": "можно (из слова «можно»)", "们": "суффикс множественного числа (мы, вы, они)", "休": "отдых (из слова «отдыхать»)", "作": "делать (из слова «работать»)", "你": "ты", "俄": "Россия; русский язык", "傍": "близко к (из слова «сумерки»)", "儿": "ребёнок, сын, дочь", "克": "слог в названии Новороссийска", "入": "входить (из слова «вход»)", "八": "восемь", "公": "дедушка по маме (второй знак)", "六": "шесть", "兴": "радость, настроение (из слова «радостный»)", "再": "снова, ещё (из слова «до свидания»)", "凉": "прохладный (из слова «прохладно»)", "凌": "ранний (из слова «до рассвета»)", "出": "выходить (из слов «выход», «выходить»)", "利": "слог в имени Григорий", "前": "перед; позавчера", "十": "десять", "午": "полдень (утро / полдень / день)", "友": "друг (второй знак)", "口": "рот, вход / выход", "可": "мочь, можно (из слов «можно», «смешной»)", "名": "имя (первый знак)", "后": "после; послезавтра", "吗": "вопросительная частица «ли?»", "哥": "старший брат", "喜": "радоваться (из слова «нравиться»)", "喵": "мяу (из слова «мяукать»)", "四": "четыре", "在": "в, находиться; в процессе", "城": "город (первый знак)", "外": "внешний (дедушка/бабушка по маме)", "多": "много (из слов «сколько», «облачно»)", "夜": "ночь (из слов «глубокая ночь», «полночь»)", "天": "день, небо (сегодня / погода)", "夫": "муж (второй знак)", "女": "женский, дочь", "奶": "бабушка по папе", "她": "она", "好": "хороший, хорошо", "妈": "мама", "妹": "младшая сестра", "妻": "жена (первый знак)", "姐": "старшая сестра", "婆": "бабушка по маме (второй знак)", "子": "ребёнок; суффикс существительного", "字": "иероглиф, буква (из слов «иероглиф», «печатать»)", "学": "учиться (из слов «учить», «студент», «математика»)", "孩": "ребёнок (первый знак)", "安": "спокойный (из слова «спокойной ночи»)", "察": "наблюдать (второй знак)", "少": "мало (из слова «сколько»)", "工": "труд, работа (из слова «работать»)", "市": "город, рынок (второй знак)", "师": "наставник (из слова «учитель»)", "常": "обычный (из слова «чрезвычайно»)", "弟": "младший брат", "快": "быстрый; весёлый (из слова «счастливый»)", "息": "покой (из слова «отдыхать»)", "您": "Вы (вежливо)", "我": "я", "或": "или (первый знак)", "打": "бить; печатать (из слова «печатать»)", "数": "число (из слова «математика»)", "斯": "слог в словах «Россия» и «Новороссийск»", "日": "день, солнце (из слова «день рождения»)", "早": "рано (из слова «утро»)", "明": "ясный; завтра (из слова «завтра»)", "星": "звезда (из слова «неделя»)", "昨": "вчера (первый знак)", "是": "быть, являться", "晚": "поздно, вечер (из слов «вечер», «сумерки»)", "晨": "рассвет (из слова «раннее утро»)", "晴": "ясный (из слова «ясный день»)", "暖": "тёплый (из слова «тепло»)", "朋": "друг (первый знак)", "期": "период (из слова «неделя»)", "梦": "сон, мечта (из слова «сладких снов»)", "欢": "радостный (из слова «нравиться»)", "母": "мать (из слов «родители», «мать»)", "气": "воздух (из слова «погода»)", "汉": "китайский (из слов «китайский язык», «иероглиф»)", "沃": "слог в названии Новороссийска", "没": "не иметь, нет (первый знак)", "波": "волна; слог в имени Полина", "活": "жить, живой (из слова «быть живым»)", "深": "глубокий (из слова «глубокая ночь»)", "温": "тёплый (из слова «тепло»)", "漂": "красивый (из слова «красивая»)", "父": "отец (из слов «родители», «отец»)", "爷": "дедушка по папе", "爸": "папа", "爽": "свежий (из слова «прохладно»)", "现": "сейчас (первый знак)", "生": "рождаться (из слов «день рождения», «студент»)", "的": "частица принадлежности «чей»", "着": "частица состояния (из слова «быть живым»)", "笑": "смеяться (из слова «смешной»)", "第": "префикс порядкового числа (из слова «первый»)", "纳": "слог в имени Полина", "罗": "слог в словах «Россия» и «Новороссийск»", "者": "или (второй знак)", "舞": "танец (из слова «танцевать»)", "英": "английский, Англия", "莉": "слог в имени Полина", "葛": "слог в имени Григорий", "西": "запад; слог в названии Новороссийска", "观": "смотреть (из слова «наблюдать»)", "语": "язык (из слов «китайский / русский / английский»)", "请": "просить, пожалуйста (из слова «скажите, пожалуйста»)", "诺": "слог в названии Новороссийска", "起": "вставать (из слова «вместе»)", "跳": "прыгать (из слова «танцевать»)", "轻": "лёгкий (из слова «молодой»)", "里": "внутри (из слова «здесь»)", "问": "спрашивать (из слова «скажите, пожалуйста»)", "阴": "пасмурный (из слова «пасмурно»)", "零": "ноль", "非": "не, очень (из слова «чрезвычайно»)", "吃": "есть, кушать", "饭": "еда, пища; варёный рис", "米": "рис (зерно, из слова «варёный рис»)", "咖": "кофе (первый знак)", "啡": "кофе (второй знак)", "馆": "заведение, павильон (из слова «кафе»)", "搜": "поиск, обыск (первый знак)", "索": "искать, требовать (второй знак)", "找": "искать (предмет, место, человека)", "商": "торговля, продажа (из слова «магазин»)", "店": "лавка, магазин (второй знак)", "北": "север (первый знак Пекина)", "京": "столица (второй знак Пекина)", "东": "восток", "南": "юг", "地": "земля, территория (из слова «район»)", "区": "район, зона, местность", "辣": "острый (о вкусе)", "酸": "кислый", "咸": "солёный", "甜": "сладкий (о вкусе)", "蜜": "мёд (из слова «сладостный»)", "苦": "горький", "淡": "пресный, несолёный", "太": "слишком, чрезмерно (из слова «не слишком»)", "完": "завершённый, полный (первый знак «полностью»)", "全": "весь, целый (второй знак «полностью»)", "火": "огонь", "消": "тушить, устранять (первый знак «пожарный»)", "防": "защита, оборона (второй знак «пожарный»)", "员": "сотрудник, работник (третий знак «пожарный»)", "烟": "дым, сигарета (первый знак «фейерверк»)", "花": "цветок (второй знак «фейерверк»)", "想": "хотеть, думать", "回": "возвращаться", "听": "слушать", "会": "мочь, уметь", "写": "писать", "坐": "сидеть; ехать", "开": "открывать; водить", "行": "годится; идти", "路": "путь, дорога", "兆": "миллион (мега-)", "部": "часть, отдел, сектор (южная часть)", "食": "пища, еда (первый знак «продукты»)", "物": "вещь, вещество, материал (второй знак «продукты»)", "喝": "пить, выпивать", "酒": "алкоголь, вино, спиртное", "饮": "пить (первый знак «напитки»)", "料": "материал, вещество; предполагать (второй знак «напитки»)", "等": "ждать", "牛": "корова, бык (первый знак «молоко»)", "果": "фрукт, плод (первый знак «сок»)", "汁": "сок, жидкость, соус (второй знак «сок»)", "啤": "пиво (первый знак)", "伏": "засада, скрываться (первый знак «водка»)", "特": "особенный, уникальный (второй знак «водка»)", "加": "добавлять, прибавлять (третий знак «водка»)"};
+  const CHAR_MEANING = {"一": "один", "七": "семь", "丈": "муж (из слова «муж»)", "三": "три", "上": "верх; до (утро / первая половина дня)", "下": "низ; идти (о дожде, снеге); после полудня", "不": "не, нет", "个": "счётное слово (штука, человек)", "中": "середина; Китай; полдень", "么": "вопросительный суффикс (из слова «что»)", "乐": "радость (из слова «счастливый»)", "九": "девять", "习": "учить, практиковать (из слова «учиться»)", "了": "частица завершённости действия", "二": "два (цифра)", "云": "облако (из слова «облачно»)", "五": "пять", "亮": "яркий (из слова «красивая»)", "亲": "родной (из слов «отец», «мать»)", "什": "что (из слова «что? какой?»)", "今": "нынешний (из слова «сегодня»)", "他": "он", "以": "можно (из слова «можно»)", "们": "суффикс множественного числа (мы, вы, они)", "休": "отдых (из слова «отдыхать»)", "作": "делать (из слова «работать»)", "你": "ты", "俄": "Россия; русский язык", "傍": "близко к (из слова «сумерки»)", "儿": "ребёнок, сын, дочь", "克": "слог в названии Новороссийска", "入": "входить (из слова «вход»)", "八": "восемь", "公": "дедушка по маме (второй знак)", "六": "шесть", "兴": "радость, настроение (из слова «радостный»)", "再": "снова, ещё (из слова «до свидания»)", "凉": "прохладный (из слова «прохладно»)", "凌": "ранний (из слова «до рассвета»)", "出": "выходить (из слов «выход», «выходить»)", "利": "слог в имени Григорий", "前": "перед; позавчера", "十": "десять", "午": "полдень (утро / полдень / день)", "友": "друг (второй знак)", "口": "рот, вход / выход", "可": "мочь, можно (из слов «можно», «смешной»)", "名": "имя (первый знак)", "后": "после; послезавтра", "吗": "вопросительная частица «ли?»", "哥": "старший брат", "喜": "радоваться (из слова «нравиться»)", "喵": "мяу (из слова «мяукать»)", "四": "четыре", "在": "в, находиться; в процессе", "城": "город (первый знак)", "外": "внешний (дедушка/бабушка по маме)", "多": "много (из слов «сколько», «облачно»)", "夜": "ночь (из слов «глубокая ночь», «полночь»)", "天": "день, небо (сегодня / погода)", "夫": "муж (второй знак)", "女": "женский, дочь", "奶": "бабушка по папе", "她": "она", "好": "хороший, хорошо", "妈": "мама", "妹": "младшая сестра", "妻": "жена (первый знак)", "姐": "старшая сестра", "婆": "бабушка по маме (второй знак)", "子": "ребёнок; суффикс существительного", "字": "иероглиф, буква (из слов «иероглиф», «печатать»)", "学": "учиться (из слов «учить», «студент», «математика»)", "孩": "ребёнок (первый знак)", "安": "спокойный (из слова «спокойной ночи»)", "察": "наблюдать (второй знак)", "少": "мало (из слова «сколько»)", "工": "труд, работа (из слова «работать»)", "市": "город, рынок (второй знак)", "师": "наставник (из слова «учитель»)", "常": "обычный (из слова «чрезвычайно»)", "弟": "младший брат", "快": "быстрый; весёлый (из слова «счастливый»)", "息": "покой (из слова «отдыхать»)", "您": "Вы (вежливо)", "我": "я", "或": "или (первый знак)", "打": "бить; печатать (из слова «печатать»)", "数": "число (из слова «математика»)", "斯": "слог в словах «Россия» и «Новороссийск»", "日": "день, солнце (из слова «день рождения»)", "早": "рано (из слова «утро»)", "明": "ясный; завтра (из слова «завтра»)", "星": "звезда (из слова «неделя»)", "昨": "вчера (первый знак)", "是": "быть, являться", "晚": "поздно, вечер (из слов «вечер», «сумерки»)", "晨": "рассвет (из слова «раннее утро»)", "晴": "ясный (из слова «ясный день»)", "暖": "тёплый (из слова «тепло»)", "朋": "друг (первый знак)", "期": "период (из слова «неделя»)", "梦": "сон, мечта (из слова «сладких снов»)", "欢": "радостный (из слова «нравиться»)", "母": "мать (из слов «родители», «мать»)", "气": "воздух (из слова «погода»)", "汉": "китайский (из слов «китайский язык», «иероглиф»)", "沃": "слог в названии Новороссийска", "没": "не иметь, нет (первый знак)", "波": "волна; слог в имени Полина", "活": "жить, живой (из слова «быть живым»)", "深": "глубокий (из слова «глубокая ночь»)", "温": "тёплый (из слова «тепло»)", "漂": "красивый (из слова «красивая»)", "父": "отец (из слов «родители», «отец»)", "爷": "дедушка по папе", "爸": "папа", "爽": "свежий (из слова «прохладно»)", "现": "сейчас (первый знак)", "生": "рождаться (из слов «день рождения», «студент»)", "的": "частица принадлежности «чей»", "着": "частица состояния (из слова «быть живым»)", "笑": "смеяться (из слова «смешной»)", "第": "префикс порядкового числа (из слова «первый»)", "纳": "слог в имени Полина", "罗": "слог в словах «Россия» и «Новороссийск»", "者": "или (второй знак)", "舞": "танец (из слова «танцевать»)", "英": "английский, Англия", "莉": "слог в имени Полина", "葛": "слог в имени Григорий", "西": "запад; слог в названии Новороссийска", "观": "смотреть (из слова «наблюдать»)", "语": "язык (из слов «китайский / русский / английский»)", "请": "просить, пожалуйста (из слова «скажите, пожалуйста»)", "诺": "слог в названии Новороссийска", "起": "вставать (из слова «вместе»)", "跳": "прыгать (из слова «танцевать»)", "轻": "лёгкий (из слова «молодой»)", "里": "внутри (из слова «здесь»)", "问": "спрашивать (из слова «скажите, пожалуйста»)", "阴": "пасмурный (из слова «пасмурно»)", "零": "ноль", "非": "не, очень (из слова «чрезвычайно»)", "吃": "есть, кушать", "饭": "еда, пища; варёный рис", "米": "рис (зерно, из слова «варёный рис»)", "咖": "кофе (первый знак)", "啡": "кофе (второй знак)", "馆": "заведение, павильон (из слова «кафе»)", "搜": "поиск, обыск (первый знак)", "索": "искать, требовать (второй знак)", "找": "искать (предмет, место, человека)", "商": "торговля, продажа (из слова «магазин»)", "店": "лавка, магазин (второй знак)", "北": "север (первый знак Пекина)", "京": "столица (второй знак Пекина)", "东": "восток", "南": "юг", "地": "земля, территория (из слова «район»)", "区": "район, зона, местность", "辣": "острый (о вкусе)", "酸": "кислый", "咸": "солёный", "甜": "сладкий (о вкусе)", "蜜": "мёд (из слова «сладостный»)", "苦": "горький", "淡": "пресный, несолёный", "太": "слишком, чрезмерно (из слова «не слишком»)", "完": "завершённый, полный (первый знак «полностью»)", "全": "весь, целый (второй знак «полностью»)", "火": "огонь", "消": "тушить, устранять (первый знак «пожарный»)", "防": "защита, оборона (второй знак «пожарный»)", "员": "сотрудник, работник (третий знак «пожарный»)", "烟": "дым, сигарета (первый знак «фейерверк»)", "花": "цветок (второй знак «фейерверк»)", "想": "хотеть, думать", "回": "возвращаться", "听": "слушать", "会": "мочь, уметь", "写": "писать", "坐": "сидеть; ехать", "开": "открывать; водить", "行": "годится; идти", "路": "путь, дорога", "兆": "миллион (мега-)", "部": "часть, отдел, сектор (южная часть)", "食": "пища, еда (первый знак «продукты»)", "物": "вещь, вещество, материал (второй знак «продукты»)", "喝": "пить, выпивать", "酒": "алкоголь, вино, спиртное", "饮": "пить (первый знак «напитки»)", "料": "материал, вещество; предполагать (второй знак «напитки»)", "等": "ждать", "牛": "корова, бык (первый знак «молоко»)", "果": "фрукт, плод (первый знак «сок»)", "汁": "сок, жидкость, соус (второй знак «сок»)", "啤": "пиво (первый знак)", "伏": "засада, скрываться (первый знак «водка»)", "特": "особенный, уникальный (второй знак «водка»)", "加": "добавлять, прибавлять (третий знак «водка»)", "但": "однако, но (первый знак «но»)", "记": "записывать, запоминать (первый знак «журналист»)", "做": "делать, заниматься", "医": "медицина, лечить (из слов «врач», «больница»)", "院": "учреждение, двор (второй знак «больница»)", "都": "все, оба", "呢": "вопросительная частица «а...?»", "海": "море (второй знак «Шанхай»)", "知": "знать, понимать (первый знак «знать»)", "道": "путь, дорога (второй знак «знать»)", "真": "действительно, по-настоящему", "酷": "крутой, классный", "最": "самый, больше всего", "篮": "корзина (первый знак «баскетбол»)", "球": "мяч, шар (второй знак «баскетбол»)", "运": "двигать, переносить (первый знак «спорт»)", "动": "двигаться (второй знак «спорт»)", "澳": "бухта, залив (первый знак «Австралия»)", "亚": "Азия (последний знак «Австралия»)"};
   const NEW_SINGLE_CHARS = [
-    ["部", "bù", "часть, отдел, сектор (южная часть)"],
-    ["食", "shí", "пища, еда (первый знак «продукты»)"],
-    ["物", "wù", "вещь, вещество, материал (второй знак «продукты»)"],
-    ["快", "kuài", "быстро, быстрый"],
-    ["喝", "hē", "пить, выпивать"],
-    ["酒", "jiǔ", "алкоголь, вино, спиртное"],
-    ["饮", "yǐn", "пить (первый знак «напитки»)"],
-    ["料", "liào", "материал, вещество (второй знак «напитки»)"],
-    ["等", "děng", "ждать"],
-    ["牛", "niú", "корова, бык (первый знак «молоко»)"],
-    ["奶", "nǎi", "молоко (второй знак)"],
-    ["果", "guǒ", "фрукт, плод (первый знак «сок»)"],
-    ["汁", "zhī", "сок, жидкость (второй знак «сок»)"],
-    ["啤", "pí", "пиво (первый знак)"],
-    ["伏", "fú", "засада (первый знак «водка»)"],
-    ["特", "tè", "особенный, уникальный (второй знак «водка»)"],
-    ["加", "jiā", "добавлять, прибавлять (третий знак «водка»)"]
+    ["但", "dàn", "однако, но (первый знак «но»)"],
+    ["记", "jì", "записывать, запоминать (первый знак «журналист»)"],
+    ["做", "zuò", "делать, заниматься"],
+    ["医", "yī", "медицина, лечить (из слов «врач», «больница»)"],
+    ["院", "yuàn", "учреждение, двор (второй знак «больница»)"],
+    ["都", "dōu", "все, оба"],
+    ["呢", "ne", "вопросительная частица «а...?»"],
+    ["海", "hǎi", "море (второй знак «Шанхай»)"],
+    ["知", "zhī", "знать, понимать (первый знак «знать»)"],
+    ["道", "dào", "путь, дорога (второй знак «знать»)"],
+    ["真", "zhēn", "действительно, по-настоящему"],
+    ["酷", "kù", "крутой, классный"],
+    ["最", "zuì", "самый, больше всего"],
+    ["篮", "lán", "корзина (первый знак «баскетбол»)"],
+    ["球", "qiú", "мяч, шар (второй знак «баскетбол»)"],
+    ["运", "yùn", "двигать, переносить (первый знак «спорт»)"],
+    ["动", "dòng", "двигаться (второй знак «спорт»)"],
+    ["澳", "ào", "бухта, залив (первый знак «Австралия»)"],
+    ["亚", "yà", "Азия (последний знак «Австралия»)"]
   ];
   const ALL_WRITE_CHARS = (() => {
     const map = new Map();
@@ -4110,6 +4464,8 @@
     const fb = document.getElementById('write-feedback');
     fb.className = 'feedback';
     fb.textContent = '';
+    const ctxBox = document.getElementById('write-ctx-box');
+    if (ctxBox) { ctxBox.style.display = 'none'; ctxBox.innerHTML = ''; }
   }
 
   function initHanziWriter() {
@@ -4171,8 +4527,42 @@
           ? `✅ Безупречно! Иероглиф ${state.item.c} написан без единой ошибки (+${pts} XP)`
           : `✅ Готово! Иероглиф ${state.item.c} завершён (ошибок: ${summary.totalMistakes})`;
         document.getElementById('write-score').textContent = `Написано за сессию: ${state.score}`;
+        showWriteContext(state.item.c);
       }
     });
+  }
+
+  function showWriteContext(ch) {
+    const ctxBox = document.getElementById('write-ctx-box');
+    if (!ctxBox) return;
+    const words = VOCAB.filter(v => v[0].includes(ch)).slice(0, 4);
+    const partHint = HANZI_PARTS[ch];
+    if (!words.length && !partHint) { ctxBox.style.display = 'none'; return; }
+    ctxBox.innerHTML = '';
+    if (partHint) {
+      const p = document.createElement('div');
+      p.style.marginBottom = words.length ? '6px' : '0';
+      p.innerHTML = `<b style="color:var(--amber);">🧩 Ключи:</b> ${partHint}`;
+      ctxBox.appendChild(p);
+    }
+    if (words.length) {
+      const lbl = document.createElement('div');
+      lbl.style.fontWeight = '700';
+      lbl.style.color = 'var(--blue)';
+      lbl.textContent = '📚 Слова с этим иероглифом (нажми для озвучки):';
+      ctxBox.appendChild(lbl);
+      const wrap = document.createElement('div');
+      wrap.className = 'write-ctx-words';
+      words.forEach(w => {
+        const chip = document.createElement('button');
+        chip.className = 'write-ctx-chip';
+        chip.innerHTML = `<span class="hz" style="font-size:15px;">${w[0]}</span> · ${w[1]} — ${w[2]}`;
+        chip.onclick = () => toggleSpeakZh(w[0], 0.9);
+        wrap.appendChild(chip);
+      });
+      ctxBox.appendChild(wrap);
+    }
+    ctxBox.style.display = 'block';
   }
 
   window.setWriteOutline = function (show) {
@@ -4614,6 +5004,12 @@
     pill.textContent = rec && rec.l >= 1 ? `SRS уровень ${rec.l}` : 'Ещё изучается';
     document.getElementById('modal-mark-btn').textContent = (rec && rec.l >= 1) ? '🔄 Сбросить в повтор' : '✅ Отметить выученным';
 
+    const mParts = document.getElementById('modal-parts');
+    if (mParts) {
+      const pHtml = buildPartsHtml(hz);
+      mParts.style.display = pHtml ? 'block' : 'none';
+      mParts.innerHTML = pHtml;
+    }
     const ex = PARSED.find(x => x.fullH.includes(hz));
     const exBox = document.getElementById('modal-ex');
     if (ex) {
@@ -4670,7 +5066,7 @@
   /* =====================================================================
      РЕЖИМ 15: ЧТЕНИЕ (КОРОТКИЕ ТЕКСТЫ С ПОДСКАЗКОЙ ПО НАЖАТИЮ)
      ===================================================================== */
-  const READING_TEXTS = [{"id": "r11", "title": "Напитки на юге России", "topic": "food", "isNew": true, "sents": [[["我", "wǒ", "я"], ["住", "zhù", "жить"], ["在", "zài", "в"], ["俄罗斯", "é luó sī", "Россия"], ["的", "de", "принадлежность"], ["南部", "nán bù", "южная часть"], ["，"], ["这里", "zhè lǐ", "здесь"], ["天气", "tiān qì", "погода"], ["很", "hěn", "очень"], ["温暖", "wēn nuǎn", "тёплый"], ["。"]], [["中午", "zhōng wǔ", "в полдень"], ["我", "wǒ", "я"], ["和", "hé", "с"], ["朋友", "péng you", "друг"], ["去", "qù", "идти"], ["咖啡馆", "kā fēi guǎn", "кафе"], ["吃点", "chī diǎn", "перекусить"], ["东西", "dōng xi", "вещь, еда"], ["。"]], [["这里", "zhè lǐ", "здесь"], ["的", "de", "принадлежность"], ["食物", "shí wù", "еда, пища"], ["很", "hěn", "очень"], ["好吃", "hǎo chī", "вкусный"], ["，"], ["饮料", "yǐn liào", "напитки"], ["也", "yě", "тоже"], ["很", "hěn", "очень"], ["多", "duō", "много"], ["："], ["牛奶", "niú nǎi", "молоко"], ["、"], ["果汁", "guǒ zhī", "сок"], ["、"], ["茶", "chá", "чай"], ["和", "hé", "и"], ["咖啡", "kā fēi", "кофе"], ["。"]], [["朋友", "péng you", "друг"], ["喝", "hē", "пить"], ["啤酒", "pí jiǔ", "пиво"], ["，"], ["我", "wǒ", "я"], ["不", "bù", "не"], ["喝", "hē", "пить"], ["酒", "jiǔ", "алкоголь"], ["，"], ["也", "yě", "тоже"], ["不", "bù", "не"], ["喝", "hē", "пить"], ["伏特加酒", "fú tè jiā jiǔ", "водка"], ["，"], ["我", "wǒ", "я"], ["喝", "hē", "пить"], ["甜", "tián", "сладкий"], ["果汁", "guǒ zhī", "сок"], ["。"]], [["朋友", "péng you", "друг"], ["说", "shuō", "говорить"], ["："], ["我", "wǒ", "я"], ["等等", "děng deng", "подождать"], ["你", "nǐ", "тебя"], ["，"], ["我们", "wǒ men", "мы"], ["快", "kuài", "быстро"], ["去", "qù", "идти"], ["商店", "shāng diàn", "магазин"], ["！"]]], "ru": "Я живу на юге России, здесь очень тёплая погода. В полдень мы с другом идём в кафе немного перекусить. Еда здесь очень вкусная, и напитков тоже много: молоко, сок, чай и кофе. Друг пьёт пиво, а я не пью алкоголь и не пью водку — я пью сладкий сок. Друг говорит: «Я подожду тебя, пойдём скорее в магазин!»", "q": "Что пьёт сам рассказчик в кафе?", "opts": ["Пиво", "Сладкий сок", "Водку"], "ans": 1}, {"id": "r9", "title": "В кафе и магазине", "topic": "food", "isNew": true, "sents": [[["今天", "jīn tiān", "сегодня"], ["下午", "xià wǔ", "днём"], ["，"], ["我", "wǒ", "я"], ["和", "hé", "с"], ["朋友", "péng you", "друг"], ["在", "zài", "в процессе"], ["找", "zhǎo", "искать"], ["这个", "zhè ge", "этот"], ["地区", "dì qū", "район"], ["的", "de", "принадлежность"], ["咖啡馆", "kā fēi guǎn", "кафе"], ["。"]], [["我们", "wǒ men", "мы"], ["搜索", "sōu suǒ", "искать (поиск)"], ["："], ["商店", "shāng diàn", "магазин"], ["在", "zài", "находиться"], ["东", "dōng", "восток"], ["，"], ["咖啡馆", "kā fēi guǎn", "кафе"], ["在", "zài", "находиться"], ["西", "xī", "запад"], ["。"]], [["咖啡馆", "kā fēi guǎn", "кафе"], ["的", "de", "принадлежность"], ["米饭", "mǐ fàn", "варёный рис"], ["很", "hěn", "очень"], ["好吃", "hǎo chī", "вкусный"], ["，"], ["不太", "bú tài", "не слишком"], ["辣", "là", "острый"], ["，"], ["也", "yě", "тоже"], ["不太", "bú tài", "не слишком"], ["咸", "xián", "солёный"], ["。"]], [["朋友", "péng you", "друг"], ["说", "shuō", "говорить"], ["咖啡", "kā fēi", "кофе"], ["有点", "yǒu diǎn", "немного"], ["苦", "kǔ", "горький"], ["，"], ["我", "wǒ", "я"], ["喜欢", "xǐ huan", "любить"], ["甜", "tián", "сладкий"], ["茶", "chá", "чай"], ["。"]]], "ru": "Сегодня днём мы с другом ищем кафе в этом районе. Мы посмотрели по поиску: магазин на востоке, а кафе на западе. Рис в кафе очень вкусный — не слишком острый и не слишком солёный. Друг сказал, что кофе немного горький, а я люблю сладкий чай.", "q": "Где находится кафе в этом рассказе?", "opts": ["На востоке", "На западе", "На севере"], "ans": 1}, {"id": "r10", "title": "Вечер в Пекине", "topic": "intro", "isNew": true, "sents": [[["北京", "běi jīng", "Пекин"], ["在", "zài", "находиться"], ["中国", "zhōng guó", "Китай"], ["的", "de", "принадлежность"], ["北", "běi", "север"], ["，"], ["是", "shì", "быть"], ["一个", "yī ge", "один"], ["非常", "fēi cháng", "чрезвычайно"], ["大", "dà", "большой"], ["的", "de", "определение"], ["城市", "chéng shì", "город"], ["。"]], [["我", "wǒ", "я"], ["哥哥", "gē ge", "старший брат"], ["住", "zhù", "жить"], ["在", "zài", "в"], ["北京", "běi jīng", "Пекин"], ["，"], ["他", "tā", "он"], ["是", "shì", "быть"], ["消防员", "xiāo fáng yuán", "пожарный"], ["。"]], [["今天", "jīn tiān", "сегодня"], ["晚上", "wǎn shang", "вечером"], ["我们", "wǒ men", "мы"], ["一起", "yī qǐ", "вместе"], ["吃饭", "chī fàn", "есть, ужинать"], ["，"], ["饭", "fàn", "еда"], ["酸", "suān", "кислый"], ["和", "hé", "и"], ["甜", "tián", "сладкий"], ["，"], ["不", "bù", "не"], ["淡", "dàn", "пресный"], ["，"], ["完全", "wán quán", "абсолютно"], ["好吃", "hǎo chī", "вкусный"], ["！"]], [["晚上", "wǎn shang", "вечером"], ["八", "bā", "восемь"], ["点", "diǎn", "часов"], ["，"], ["大家", "dà jiā", "все"], ["一起", "yī qǐ", "вместе"], ["出去", "chū qù", "выходить"], ["观察", "guān chá", "наблюдать"], ["烟花", "yān huā", "фейерверк"], ["，"], ["非常", "fēi cháng", "очень"], ["美", "měi", "красивый"], ["！"]]], "ru": "Пекин находится на севере Китая, это чрезвычайно большой город. Мой старший брат живёт в Пекине, он пожарный. Сегодня вечером мы вместе ужинаем: еда кисло-сладкая, не пресная, абсолютно вкусная! В восемь вечера все вместе выходят смотреть фейерверк — очень красиво!", "q": "Кем работает старший брат в Пекине?", "opts": ["Учителем", "Пожарным", "Математиком"], "ans": 1}, {"id": "r1", "title": "Мой день с китайским", "topic": "actions", "isNew": true, "sents": [[["我", "wǒ", "я"], ["每", "měi", "каждый"], ["天", "tiān", "день"], ["学习", "xué xí", "учить, изучать"], ["汉语", "hàn yǔ", "китайский язык"], ["。"]], [["我", "wǒ", "я"], ["会", "huì", "уметь"], ["说", "shuō", "говорить"], ["一点点", "yī diǎn diǎn", "чуть-чуть"], ["汉语", "hàn yǔ", "китайский язык"], ["，"], ["也", "yě", "тоже"], ["会", "huì", "уметь"], ["写", "xiě", "писать"], ["一点点", "yī diǎn diǎn", "чуть-чуть"], ["汉字", "hàn zì", "иероглифы"], ["。"]], [["早上", "zǎo shang", "утром"], ["我", "wǒ", "я"], ["在", "zài", "в, находиться"], ["家", "jiā", "дома"], ["听", "tīng", "слушать"], ["老师", "lǎo shī", "учитель"], ["说", "shuō", "говорить"], ["，"], ["下午", "xià wǔ", "днём"], ["我", "wǒ", "я"], ["打字", "dǎ zì", "печатать"], ["工作", "gōng zuò", "работать"], ["。"]], [["晚上", "wǎn shang", "вечером"], ["我", "wǒ", "я"], ["想", "xiǎng", "хотеть"], ["休息", "xiū xi", "отдыхать"], ["，"], ["不", "bù", "не"], ["工作", "gōng zuò", "работать"], ["。"]]], "ru": "Каждый день я учу китайский язык. Я умею чуть-чуть говорить по-китайски и тоже умею немного писать иероглифы. Утром я дома слушаю, как говорит учитель, а днём печатаю и работаю. Вечером я хочу отдохнуть, не работать.", "q": "Что герой хочет делать вечером?", "opts": ["Работать за компьютером", "Отдыхать", "Слушать учителя"], "ans": 1}, {"id": "r2", "title": "Прогулка с другом", "topic": "family", "isNew": true, "sents": [[["他", "tā", "он"], ["是", "shì", "быть, являться"], ["我", "wǒ", "я"], ["的", "de", "частица принадлежности"], ["好", "hǎo", "хороший"], ["朋友", "péng you", "друг"], ["，"], ["住", "zhù", "жить"], ["在", "zài", "в"], ["俄罗斯", "é luó sī", "Россия"], ["。"]], [["今天", "jīn tiān", "сегодня"], ["天气", "tiān qì", "погода"], ["很", "hěn", "очень"], ["温暖", "wēn nuǎn", "тёплый"], ["，"], ["是", "shì", "быть"], ["晴天", "qíng tiān", "ясный день"], ["。"]], [["我们", "wǒ men", "мы"], ["一起", "yī qǐ", "вместе"], ["出去", "chū qù", "выходить"], ["走路", "zǒu lù", "гулять пешком"], ["，"], ["也", "yě", "тоже"], ["喜欢", "xǐ huan", "нравиться"], ["观察", "guān chá", "наблюдать"], ["猫", "māo", "кошка"], ["和", "hé", "и"], ["狗", "gǒu", "собака"], ["。"]], [["下午", "xià wǔ", "днём"], ["我", "wǒ", "я"], ["回", "huí", "возвращаться"], ["家", "jiā", "домой"], ["，"], ["和", "hé", "с"], ["朋友", "péng you", "друг"], ["说", "shuō", "говорить"], ["："], ["明天", "míng tiān", "завтра"], ["见", "jiàn", "увидеться"], ["！"]]], "ru": "Он мой хороший друг, живёт в России. Сегодня тёплая погода, ясный день. Мы вместе выходим погулять, а также любим наблюдать за кошками и собаками. Днём я возвращаюсь домой и говорю другу: «Увидимся завтра!»", "q": "Какая погода в рассказе?", "opts": ["Холодно и дождь", "Тепло и ясно", "Сильный туман"], "ans": 1}, {"id": "r3", "title": "Выходной и танцы", "topic": "actions", "isNew": true, "sents": [[["今天", "jīn tiān", "сегодня"], ["星期天", "xīng qī tiān", "воскресенье"], ["，"], ["我", "wǒ", "я"], ["不", "bù", "не"], ["工作", "gōng zuò", "работать"], ["。"]], [["我", "wǒ", "я"], ["的", "de", "мой"], ["朋友", "péng you", "друг / подруга"], ["很", "hěn", "очень"], ["会", "huì", "уметь"], ["跳舞", "tiào wǔ", "танцевать"], ["，"], ["她", "tā", "она"], ["非常", "fēi cháng", "чрезвычайно"], ["快乐", "kuài lè", "счастливый"], ["。"]], [["她", "tā", "она"], ["问", "wèn", "спрашивать"], ["我", "wǒ", "меня"], ["："], ["你", "nǐ", "ты"], ["想", "xiǎng", "хотеть"], ["一起", "yī qǐ", "вместе"], ["跳舞", "tiào wǔ", "танцевать"], ["吗", "ma", "вопросит. частица"], ["？"]], [["我", "wǒ", "я"], ["说", "shuō", "говорить"], ["："], ["行", "xíng", "годится, хорошо"], ["！"], ["我们", "wǒ men", "мы"], ["在一起", "zài yī qǐ", "вместе"], ["很", "hěn", "очень"], ["高兴", "gāo xìng", "радостный"], ["。"]]], "ru": "Сегодня воскресенье, я не работаю. Моя подруга очень хорошо умеет танцевать, она чрезвычайно счастлива. Она спрашивает меня: «Хочешь потанцевать вместе?» Я говорю: «Годится! Нам вместе очень радостно.»", "q": "Что ответил герой на приглашение потанцевать?", "opts": ["Сказал, что работает", "Согласился (行!)", "Сказал, что хочет домой"], "ans": 1}, {"id": "r4", "title": "Где вход и выход?", "topic": "intro", "isNew": true, "sents": [[["请问", "qǐng wèn", "скажите, пожалуйста"], ["，"], ["入口", "rù kǒu", "вход"], ["在", "zài", "находиться"], ["这里", "zhè lǐ", "здесь"], ["吗", "ma", "ли?"], ["？"]], [["不", "bú", "не"], ["对", "duì", "верно"], ["，"], ["这", "zhè", "это"], ["是", "shì", "есть"], ["出口", "chū kǒu", "выход"], ["，"], ["不", "bú", "не"], ["是", "shì", "есть"], ["入口", "rù kǒu", "вход"], ["。"]], [["请问", "qǐng wèn", "скажите, пожалуйста"], ["，"], ["我", "wǒ", "я"], ["可以", "kě yǐ", "можно"], ["坐", "zuò", "сидеть, сесть"], ["这里", "zhè lǐ", "здесь"], ["吗", "ma", "ли?"], ["？"]], [["可以", "kě yǐ", "можно"], ["！"], ["现在", "xiàn zài", "сейчас"], ["休息", "xiū xi", "отдохнуть"], ["一点点", "yī diǎn diǎn", "чуть-чуть"], ["，"], ["再", "zài", "затем, потом"], ["走路", "zǒu lù", "идти пешком"], ["。"]]], "ru": "Скажите, пожалуйста, вход здесь? Неверно, это выход, а не вход. Скажите, пожалуйста, можно мне здесь сесть? Можно! Сейчас чуть-чуть отдохнём, а потом пойдём дальше.", "q": "Что оказалось в том месте, про которое спрашивали?", "opts": ["Вход", "Выход", "Учитель"], "ans": 1}, {"id": "r5", "title": "Моя семья и питомцы", "topic": "family", "isNew": false, "sents": [[["我们", "wǒ men", "мы"], ["家", "jiā", "семья, дом"], ["有", "yǒu", "иметь, есть"], ["五个", "wǔ ge", "пять"], ["人", "rén", "человек"], ["："], ["爸爸", "bà ba", "папа"], ["、"], ["妈妈", "mā ma", "мама"], ["、"], ["哥哥", "gē ge", "старший брат"], ["、"], ["妹妹", "mèi mei", "младшая сестра"], ["和", "hé", "и"], ["我", "wǒ", "я"], ["。"]], [["我", "wǒ", "мой"], ["爸爸", "bà ba", "папа"], ["是", "shì", "есть"], ["数学", "shù xué", "математика"], ["老师", "lǎo shī", "учитель"], ["，"], ["他", "tā", "он"], ["很", "hěn", "очень"], ["高", "gāo", "высокий"], ["。"]], [["我", "wǒ", "моя"], ["妈妈", "mā ma", "мама"], ["很", "hěn", "очень"], ["漂亮", "piào liang", "красивая"], ["，"], ["她", "tā", "она"], ["喜欢", "xǐ huan", "любить, нравиться"], ["茶", "chá", "чай"], ["。"]], [["我们", "wǒ men", "мы"], ["家", "jiā", "дом"], ["也", "yě", "тоже"], ["有", "yǒu", "есть"], ["猫", "māo", "кошка"], ["和", "hé", "и"], ["狗", "gǒu", "собака"], ["，"], ["猫", "māo", "кошка"], ["很", "hěn", "очень"], ["爱", "ài", "любить"], ["喵喵叫", "miāo miāo jiào", "мяукать"], ["。"]]], "ru": "В нашей семье пять человек: папа, мама, старший брат, младшая сестра и я. Мой папа — учитель математики, он высокий. Моя мама очень красивая, она любит чай. У нас дома тоже есть кошка и собака, кошка очень любит мяукать.", "q": "Кем работает папа в рассказе?", "opts": ["Учителем английского", "Учителем математики", "Танцором"], "ans": 1}, {"id": "r6", "title": "Погода в городе", "topic": "weather", "isNew": false, "sents": [[["我", "wǒ", "я"], ["住", "zhù", "жить"], ["在", "zài", "в"], ["一个", "yī ge", "один"], ["大", "dà", "большой"], ["城市", "chéng shì", "город"], ["，"], ["这个", "zhè ge", "этот"], ["城市", "chéng shì", "город"], ["很", "hěn", "очень"], ["美", "měi", "красивый"], ["。"]], [["昨天", "zuó tiān", "вчера"], ["天气", "tiān qì", "погода"], ["很", "hěn", "очень"], ["冷", "lěng", "холодно"], ["，"], ["下", "xià", "идти (об осадках)"], ["雨", "yǔ", "дождь"], ["了", "le", "частица завершённости"], ["，"], ["风", "fēng", "ветер"], ["很", "hěn", "очень"], ["大", "dà", "сильный, большой"], ["。"]], [["今天", "jīn tiān", "сегодня"], ["不", "bú", "не"], ["下", "xià", "идти"], ["雨", "yǔ", "дождь"], ["，"], ["也", "yě", "тоже"], ["不", "bú", "не"], ["下", "xià", "идти"], ["雪", "xuě", "снег"], ["，"], ["今天", "jīn tiān", "сегодня"], ["多云", "duō yún", "облачно"], ["，"], ["很", "hěn", "очень"], ["凉爽", "liáng shuǎng", "прохладно"], ["。"]], [["我", "wǒ", "я"], ["喜欢", "xǐ huan", "нравиться"], ["温暖", "wēn nuǎn", "тёплый"], ["的", "de", "частица определения"], ["天气", "tiān qì", "погода"], ["，"], ["不", "bù", "не"], ["喜欢", "xǐ huan", "нравиться"], ["雾", "wù", "туман"], ["。"]]], "ru": "Я живу в большом городе, этот город очень красивый. Вчера погода была очень холодная, шёл дождь, ветер был сильный. Сегодня нет дождя и нет снега, сегодня облачно и очень прохладно. Мне нравится тёплая погода, не нравится туман.", "q": "Что герою НЕ нравится в погоде?", "opts": ["Тёплая погода", "Облачность", "Туман"], "ans": 2}, {"id": "r7", "title": "День рождения и время", "topic": "time", "isNew": false, "sents": [[["今天", "jīn tiān", "сегодня"], ["十", "shí", "десять"], ["月", "yuè", "месяц"], ["八", "bā", "восемь"], ["号", "hào", "число"], ["，"], ["星期", "xīng qī", "неделя"], ["四", "sì", "четыре (четверг)"], ["。"]], [["明天", "míng tiān", "завтра"], ["是", "shì", "есть"], ["我", "wǒ", "мой"], ["的", "de", "принадлежность"], ["生日", "shēng rì", "день рождения"], ["，"], ["我", "wǒ", "мне"], ["二十七", "èr shí qī", "27"], ["岁", "suì", "лет"], ["。"]], [["请问", "qǐng wèn", "скажите, пожалуйста"], ["，"], ["现在", "xiàn zài", "сейчас"], ["几", "jǐ", "сколько"], ["点", "diǎn", "час"], ["？"], ["现在", "xiàn zài", "сейчас"], ["下午", "xià wǔ", "после полудня"], ["三", "sān", "три"], ["点", "diǎn", "час"], ["半", "bàn", "половина"], ["。"]], [["晚上", "wǎn shang", "вечером"], ["六", "liù", "шесть"], ["点", "diǎn", "час"], ["一", "yī", "один"], ["刻", "kè", "четверть часа"], ["，"], ["我", "wǒ", "я"], ["和", "hé", "с"], ["父母", "fù mǔ", "родители"], ["在", "zài", "в"], ["家", "jiā", "дома"], ["在一起", "zài yī qǐ", "вместе"], ["。"]]], "ru": "Сегодня 8 октября, четверг. Завтра мой день рождения, мне 27 лет. Скажите, пожалуйста, который сейчас час? Сейчас 3:30 дня. В 6:15 вечера я дома вместе с родителями.", "q": "Во сколько герой будет дома с родителями?", "opts": ["В 3:30 дня", "В 6:15 вечера", "В 8:00 утра"], "ans": 1}, {"id": "r8", "title": "Знакомство", "topic": "intro", "isNew": false, "sents": [[["大家", "dà jiā", "все"], ["好", "hǎo", "хорошо (привет!)"], ["！"], ["我", "wǒ", "я"], ["叫", "jiào", "зваться"], ["葛利高里", "gé lì gāo lǐ", "Григорий"], ["，"], ["我", "wǒ", "я"], ["是", "shì", "есть"], ["俄罗斯", "é luó sī", "Россия"], ["人", "rén", "человек"], ["。"]], [["我", "wǒ", "мой"], ["的", "de", "принадлежность"], ["朋友", "péng you", "друг / подруга"], ["叫", "jiào", "зваться"], ["波莉纳", "bō lì nà", "Полина"], ["，"], ["她", "tā", "она"], ["是", "shì", "есть"], ["英语", "yīng yǔ", "английский язык"], ["老师", "lǎo shī", "учитель"], ["。"]], [["我们", "wǒ men", "мы"], ["每", "měi", "каждый"], ["天", "tiān", "день"], ["说", "shuō", "говорить"], ["俄语", "é yǔ", "русский язык"], ["，"], ["也", "yě", "тоже"], ["学习", "xué xí", "изучать"], ["汉语", "hàn yǔ", "китайский язык"], ["和", "hé", "и"], ["汉字", "hàn zì", "иероглифы"], ["。"]], [["明天", "míng tiān", "завтра"], ["上午", "shàng wǔ", "утром (до полудня)"], ["十", "shí", "десять"], ["点", "diǎn", "часов"], ["见", "jiàn", "увидеться"], ["！"], ["晚安", "wǎn ān", "спокойной ночи"], ["，"], ["好梦", "hǎo mèng", "сладких снов"], ["！"]]], "ru": "Всем привет! Меня зовут Григорий, я из России. Мою подругу зовут Полина, она учитель английского. Каждый день мы говорим по-русски, а также учим китайский язык и иероглифы. Увидимся завтра в 10 утра! Спокойной ночи, сладких снов!", "q": "Во сколько друзья договорились увидеться завтра?", "opts": ["В 10 утра", "В полдень", "В 6 вечера"], "ans": 0}];
+  const READING_TEXTS = [{"id": "r12", "title": "Профессии и баскетбол", "topic": "actions", "isNew": true, "sents": [[["我", "wǒ", "мой"], ["爸爸", "bà ba", "папа"], ["妈妈", "mā ma", "мама"], ["都", "dōu", "оба, все"], ["是", "shì", "быть"], ["医生", "yī shēng", "врач"], ["，"], ["他们", "tā men", "они"], ["在", "zài", "в"], ["医院", "yī yuàn", "больница"], ["工作", "gōng zuò", "работать"], ["。"]], [["我", "wǒ", "мой"], ["妹妹", "mèi mei", "младшая сестра"], ["是", "shì", "быть"], ["记者", "jì zhě", "журналист"], ["，"], ["但是", "dàn shì", "но"], ["我", "wǒ", "мой"], ["哥哥", "gē ge", "старший брат"], ["是", "shì", "быть"], ["篮球", "lán qiú", "баскетбол"], ["运动员", "yùn dòng yuán", "спортсмен"], ["。"]], [["哥哥", "gē ge", "старший брат"], ["真", "zhēn", "действительно"], ["高", "gāo", "высокий"], ["，"], ["也", "yě", "также"], ["很", "hěn", "очень"], ["酷", "kù", "крутой"], ["，"], ["他", "tā", "он"], ["现在", "xiàn zài", "сейчас"], ["住", "zhù", "жить"], ["在", "zài", "в"], ["澳大利亚", "ào dà lì yà", "Австралия"], ["。"]], [["我", "wǒ", "мой"], ["最", "zuì", "самый"], ["喜欢", "xǐ huan", "любимый, нравиться"], ["的", "de", "определение"], ["朋友", "péng you", "друг"], ["是", "shì", "есть"], ["上海", "shàng hǎi", "Шанхай"], ["人", "rén", "человек"], ["，"], ["但是", "dàn shì", "но"], ["现在", "xiàn zài", "сейчас"], ["住", "zhù", "жить"], ["在", "zài", "в"], ["美国", "měi guó", "США"], ["。"]], [["你", "nǐ", "ты"], ["知道", "zhī dao", "знать"], ["他", "tā", "он"], ["做", "zuò", "делать"], ["什么", "shén me", "какой"], ["工作", "gōng zuò", "работа"], ["吗", "ma", "ли?"], ["？"], ["我", "wǒ", "я"], ["不", "bù", "не"], ["知道", "zhī dao", "знать"], ["，"], ["你", "nǐ", "ты"], ["呢", "ne", "а ты?"], ["？"]]], "ru": "Мои папа и мама оба врачи, они работают в больнице. Моя младшая сестра — журналист, а старший брат — баскетболист. Брат действительно высокий и очень крутой, сейчас он живёт в Австралии. Мой лучший друг родом из Шанхая, но сейчас живёт в США. Ты знаешь, кем он работает? Я не знаю, а ты?", "q": "Где сейчас живёт старший брат-баскетболист?", "opts": ["В Шанхае", "В США", "В Австралии"], "ans": 2}, {"id": "r11", "title": "Напитки на юге России", "topic": "food", "isNew": true, "sents": [[["我", "wǒ", "я"], ["住", "zhù", "жить"], ["在", "zài", "в"], ["俄罗斯", "é luó sī", "Россия"], ["的", "de", "принадлежность"], ["南部", "nán bù", "южная часть"], ["，"], ["这里", "zhè lǐ", "здесь"], ["天气", "tiān qì", "погода"], ["很", "hěn", "очень"], ["温暖", "wēn nuǎn", "тёплый"], ["。"]], [["中午", "zhōng wǔ", "в полдень"], ["我", "wǒ", "я"], ["和", "hé", "с"], ["朋友", "péng you", "друг"], ["去", "qù", "идти"], ["咖啡馆", "kā fēi guǎn", "кафе"], ["吃点", "chī diǎn", "перекусить"], ["东西", "dōng xi", "вещь, еда"], ["。"]], [["这里", "zhè lǐ", "здесь"], ["的", "de", "принадлежность"], ["食物", "shí wù", "еда, пища"], ["很", "hěn", "очень"], ["好吃", "hǎo chī", "вкусный"], ["，"], ["饮料", "yǐn liào", "напитки"], ["也", "yě", "тоже"], ["很", "hěn", "очень"], ["多", "duō", "много"], ["："], ["牛奶", "niú nǎi", "молоко"], ["、"], ["果汁", "guǒ zhī", "сок"], ["、"], ["茶", "chá", "чай"], ["和", "hé", "и"], ["咖啡", "kā fēi", "кофе"], ["。"]], [["朋友", "péng you", "друг"], ["喝", "hē", "пить"], ["啤酒", "pí jiǔ", "пиво"], ["，"], ["我", "wǒ", "я"], ["不", "bù", "не"], ["喝", "hē", "пить"], ["酒", "jiǔ", "алкоголь"], ["，"], ["也", "yě", "тоже"], ["不", "bù", "не"], ["喝", "hē", "пить"], ["伏特加酒", "fú tè jiā jiǔ", "водка"], ["，"], ["我", "wǒ", "я"], ["喝", "hē", "пить"], ["甜", "tián", "сладкий"], ["果汁", "guǒ zhī", "сок"], ["。"]], [["朋友", "péng you", "друг"], ["说", "shuō", "говорить"], ["："], ["我", "wǒ", "я"], ["等等", "děng deng", "подождать"], ["你", "nǐ", "тебя"], ["，"], ["我们", "wǒ men", "мы"], ["快", "kuài", "быстро"], ["去", "qù", "идти"], ["商店", "shāng diàn", "магазин"], ["！"]]], "ru": "Я живу на юге России, здесь очень тёплая погода. В полдень мы с другом идём в кафе немного перекусить. Еда здесь очень вкусная, и напитков тоже много: молоко, сок, чай и кофе. Друг пьёт пиво, а я не пью алкоголь и не пью водку — я пью сладкий сок. Друг говорит: «Я подожду тебя, пойдём скорее в магазин!»", "q": "Что пьёт сам рассказчик в кафе?", "opts": ["Пиво", "Сладкий сок", "Водку"], "ans": 1}, {"id": "r9", "title": "В кафе и магазине", "topic": "food", "isNew": true, "sents": [[["今天", "jīn tiān", "сегодня"], ["下午", "xià wǔ", "днём"], ["，"], ["我", "wǒ", "я"], ["和", "hé", "с"], ["朋友", "péng you", "друг"], ["在", "zài", "в процессе"], ["找", "zhǎo", "искать"], ["这个", "zhè ge", "этот"], ["地区", "dì qū", "район"], ["的", "de", "принадлежность"], ["咖啡馆", "kā fēi guǎn", "кафе"], ["。"]], [["我们", "wǒ men", "мы"], ["搜索", "sōu suǒ", "искать (поиск)"], ["："], ["商店", "shāng diàn", "магазин"], ["在", "zài", "находиться"], ["东", "dōng", "восток"], ["，"], ["咖啡馆", "kā fēi guǎn", "кафе"], ["在", "zài", "находиться"], ["西", "xī", "запад"], ["。"]], [["咖啡馆", "kā fēi guǎn", "кафе"], ["的", "de", "принадлежность"], ["米饭", "mǐ fàn", "варёный рис"], ["很", "hěn", "очень"], ["好吃", "hǎo chī", "вкусный"], ["，"], ["不太", "bú tài", "не слишком"], ["辣", "là", "острый"], ["，"], ["也", "yě", "тоже"], ["不太", "bú tài", "не слишком"], ["咸", "xián", "солёный"], ["。"]], [["朋友", "péng you", "друг"], ["说", "shuō", "говорить"], ["咖啡", "kā fēi", "кофе"], ["有点", "yǒu diǎn", "немного"], ["苦", "kǔ", "горький"], ["，"], ["我", "wǒ", "я"], ["喜欢", "xǐ huan", "любить"], ["甜", "tián", "сладкий"], ["茶", "chá", "чай"], ["。"]]], "ru": "Сегодня днём мы с другом ищем кафе в этом районе. Мы посмотрели по поиску: магазин на востоке, а кафе на западе. Рис в кафе очень вкусный — не слишком острый и не слишком солёный. Друг сказал, что кофе немного горький, а я люблю сладкий чай.", "q": "Где находится кафе в этом рассказе?", "opts": ["На востоке", "На западе", "На севере"], "ans": 1}, {"id": "r10", "title": "Вечер в Пекине", "topic": "intro", "isNew": true, "sents": [[["北京", "běi jīng", "Пекин"], ["在", "zài", "находиться"], ["中国", "zhōng guó", "Китай"], ["的", "de", "принадлежность"], ["北", "běi", "север"], ["，"], ["是", "shì", "быть"], ["一个", "yī ge", "один"], ["非常", "fēi cháng", "чрезвычайно"], ["大", "dà", "большой"], ["的", "de", "определение"], ["城市", "chéng shì", "город"], ["。"]], [["我", "wǒ", "я"], ["哥哥", "gē ge", "старший брат"], ["住", "zhù", "жить"], ["在", "zài", "в"], ["北京", "běi jīng", "Пекин"], ["，"], ["他", "tā", "он"], ["是", "shì", "быть"], ["消防员", "xiāo fáng yuán", "пожарный"], ["。"]], [["今天", "jīn tiān", "сегодня"], ["晚上", "wǎn shang", "вечером"], ["我们", "wǒ men", "мы"], ["一起", "yī qǐ", "вместе"], ["吃饭", "chī fàn", "есть, ужинать"], ["，"], ["饭", "fàn", "еда"], ["酸", "suān", "кислый"], ["和", "hé", "и"], ["甜", "tián", "сладкий"], ["，"], ["不", "bú", "не"], ["淡", "dàn", "пресный"], ["，"], ["完全", "wán quán", "абсолютно"], ["好吃", "hǎo chī", "вкусный"], ["！"]], [["晚上", "wǎn shang", "вечером"], ["八", "bā", "восемь"], ["点", "diǎn", "часов"], ["，"], ["大家", "dà jiā", "все"], ["一起", "yī qǐ", "вместе"], ["出去", "chū qù", "выходить"], ["观察", "guān chá", "наблюдать"], ["烟花", "yān huā", "фейерверк"], ["，"], ["非常", "fēi cháng", "очень"], ["美", "měi", "красивый"], ["！"]]], "ru": "Пекин находится на севере Китая, это чрезвычайно большой город. Мой старший брат живёт в Пекине, он пожарный. Сегодня вечером мы вместе ужинаем: еда кисло-сладкая, не пресная, абсолютно вкусная! В восемь вечера все вместе выходят смотреть фейерверк — очень красиво!", "q": "Кем работает старший брат в Пекине?", "opts": ["Учителем", "Пожарным", "Математиком"], "ans": 1}, {"id": "r1", "title": "Мой день с китайским", "topic": "actions", "isNew": true, "sents": [[["我", "wǒ", "я"], ["每", "měi", "каждый"], ["天", "tiān", "день"], ["学习", "xué xí", "учить, изучать"], ["汉语", "hàn yǔ", "китайский язык"], ["。"]], [["我", "wǒ", "я"], ["会", "huì", "уметь"], ["说", "shuō", "говорить"], ["一点点", "yī diǎn diǎn", "чуть-чуть"], ["汉语", "hàn yǔ", "китайский язык"], ["，"], ["也", "yě", "тоже"], ["会", "huì", "уметь"], ["写", "xiě", "писать"], ["一点点", "yī diǎn diǎn", "чуть-чуть"], ["汉字", "hàn zì", "иероглифы"], ["。"]], [["早上", "zǎo shang", "утром"], ["我", "wǒ", "я"], ["在", "zài", "в, находиться"], ["家", "jiā", "дома"], ["听", "tīng", "слушать"], ["老师", "lǎo shī", "учитель"], ["说", "shuō", "говорить"], ["，"], ["下午", "xià wǔ", "днём"], ["我", "wǒ", "я"], ["打字", "dǎ zì", "печатать"], ["工作", "gōng zuò", "работать"], ["。"]], [["晚上", "wǎn shang", "вечером"], ["我", "wǒ", "я"], ["想", "xiǎng", "хотеть"], ["休息", "xiū xi", "отдыхать"], ["，"], ["不", "bù", "не"], ["工作", "gōng zuò", "работать"], ["。"]]], "ru": "Каждый день я учу китайский язык. Я умею чуть-чуть говорить по-китайски и тоже умею немного писать иероглифы. Утром я дома слушаю, как говорит учитель, а днём печатаю и работаю. Вечером я хочу отдохнуть, не работать.", "q": "Что герой хочет делать вечером?", "opts": ["Работать за компьютером", "Отдыхать", "Слушать учителя"], "ans": 1}, {"id": "r2", "title": "Прогулка с другом", "topic": "family", "isNew": true, "sents": [[["他", "tā", "он"], ["是", "shì", "быть, являться"], ["我", "wǒ", "я"], ["的", "de", "частица принадлежности"], ["好", "hǎo", "хороший"], ["朋友", "péng you", "друг"], ["，"], ["住", "zhù", "жить"], ["在", "zài", "в"], ["俄罗斯", "é luó sī", "Россия"], ["。"]], [["今天", "jīn tiān", "сегодня"], ["天气", "tiān qì", "погода"], ["很", "hěn", "очень"], ["温暖", "wēn nuǎn", "тёплый"], ["，"], ["是", "shì", "быть"], ["晴天", "qíng tiān", "ясный день"], ["。"]], [["我们", "wǒ men", "мы"], ["一起", "yī qǐ", "вместе"], ["出去", "chū qù", "выходить"], ["走路", "zǒu lù", "гулять пешком"], ["，"], ["也", "yě", "тоже"], ["喜欢", "xǐ huan", "нравиться"], ["观察", "guān chá", "наблюдать"], ["猫", "māo", "кошка"], ["和", "hé", "и"], ["狗", "gǒu", "собака"], ["。"]], [["下午", "xià wǔ", "днём"], ["我", "wǒ", "я"], ["回", "huí", "возвращаться"], ["家", "jiā", "домой"], ["，"], ["和", "hé", "с"], ["朋友", "péng you", "друг"], ["说", "shuō", "говорить"], ["："], ["明天", "míng tiān", "завтра"], ["见", "jiàn", "увидеться"], ["！"]]], "ru": "Он мой хороший друг, живёт в России. Сегодня тёплая погода, ясный день. Мы вместе выходим погулять, а также любим наблюдать за кошками и собаками. Днём я возвращаюсь домой и говорю другу: «Увидимся завтра!»", "q": "Какая погода в рассказе?", "opts": ["Холодно и дождь", "Тепло и ясно", "Сильный туман"], "ans": 1}, {"id": "r3", "title": "Выходной и танцы", "topic": "actions", "isNew": true, "sents": [[["今天", "jīn tiān", "сегодня"], ["星期天", "xīng qī tiān", "воскресенье"], ["，"], ["我", "wǒ", "я"], ["不", "bù", "не"], ["工作", "gōng zuò", "работать"], ["。"]], [["我", "wǒ", "я"], ["的", "de", "мой"], ["朋友", "péng you", "друг / подруга"], ["很", "hěn", "очень"], ["会", "huì", "уметь"], ["跳舞", "tiào wǔ", "танцевать"], ["，"], ["她", "tā", "она"], ["非常", "fēi cháng", "чрезвычайно"], ["快乐", "kuài lè", "счастливый"], ["。"]], [["她", "tā", "она"], ["问", "wèn", "спрашивать"], ["我", "wǒ", "меня"], ["："], ["你", "nǐ", "ты"], ["想", "xiǎng", "хотеть"], ["一起", "yī qǐ", "вместе"], ["跳舞", "tiào wǔ", "танцевать"], ["吗", "ma", "вопросит. частица"], ["？"]], [["我", "wǒ", "я"], ["说", "shuō", "говорить"], ["："], ["行", "xíng", "годится, хорошо"], ["！"], ["我们", "wǒ men", "мы"], ["在一起", "zài yī qǐ", "вместе"], ["很", "hěn", "очень"], ["高兴", "gāo xìng", "радостный"], ["。"]]], "ru": "Сегодня воскресенье, я не работаю. Моя подруга очень хорошо умеет танцевать, она чрезвычайно счастлива. Она спрашивает меня: «Хочешь потанцевать вместе?» Я говорю: «Годится! Нам вместе очень радостно.»", "q": "Что ответил герой на приглашение потанцевать?", "opts": ["Сказал, что работает", "Согласился (行!)", "Сказал, что хочет домой"], "ans": 1}, {"id": "r4", "title": "Где вход и выход?", "topic": "intro", "isNew": true, "sents": [[["请问", "qǐng wèn", "скажите, пожалуйста"], ["，"], ["入口", "rù kǒu", "вход"], ["在", "zài", "находиться"], ["这里", "zhè lǐ", "здесь"], ["吗", "ma", "ли?"], ["？"]], [["不", "bú", "не"], ["对", "duì", "верно"], ["，"], ["这", "zhè", "это"], ["是", "shì", "есть"], ["出口", "chū kǒu", "выход"], ["，"], ["不", "bú", "не"], ["是", "shì", "есть"], ["入口", "rù kǒu", "вход"], ["。"]], [["请问", "qǐng wèn", "скажите, пожалуйста"], ["，"], ["我", "wǒ", "я"], ["可以", "kě yǐ", "можно"], ["坐", "zuò", "сидеть, сесть"], ["这里", "zhè lǐ", "здесь"], ["吗", "ma", "ли?"], ["？"]], [["可以", "kě yǐ", "можно"], ["！"], ["现在", "xiàn zài", "сейчас"], ["休息", "xiū xi", "отдохнуть"], ["一点点", "yī diǎn diǎn", "чуть-чуть"], ["，"], ["再", "zài", "затем, потом"], ["走路", "zǒu lù", "идти пешком"], ["。"]]], "ru": "Скажите, пожалуйста, вход здесь? Неверно, это выход, а не вход. Скажите, пожалуйста, можно мне здесь сесть? Можно! Сейчас чуть-чуть отдохнём, а потом пойдём дальше.", "q": "Что оказалось в том месте, про которое спрашивали?", "opts": ["Вход", "Выход", "Учитель"], "ans": 1}, {"id": "r5", "title": "Моя семья и питомцы", "topic": "family", "isNew": false, "sents": [[["我们", "wǒ men", "мы"], ["家", "jiā", "семья, дом"], ["有", "yǒu", "иметь, есть"], ["五个", "wǔ ge", "пять"], ["人", "rén", "человек"], ["："], ["爸爸", "bà ba", "папа"], ["、"], ["妈妈", "mā ma", "мама"], ["、"], ["哥哥", "gē ge", "старший брат"], ["、"], ["妹妹", "mèi mei", "младшая сестра"], ["和", "hé", "и"], ["我", "wǒ", "я"], ["。"]], [["我", "wǒ", "мой"], ["爸爸", "bà ba", "папа"], ["是", "shì", "есть"], ["数学", "shù xué", "математика"], ["老师", "lǎo shī", "учитель"], ["，"], ["他", "tā", "он"], ["很", "hěn", "очень"], ["高", "gāo", "высокий"], ["。"]], [["我", "wǒ", "моя"], ["妈妈", "mā ma", "мама"], ["很", "hěn", "очень"], ["漂亮", "piào liang", "красивая"], ["，"], ["她", "tā", "она"], ["喜欢", "xǐ huan", "любить, нравиться"], ["茶", "chá", "чай"], ["。"]], [["我们", "wǒ men", "мы"], ["家", "jiā", "дом"], ["也", "yě", "тоже"], ["有", "yǒu", "есть"], ["猫", "māo", "кошка"], ["和", "hé", "и"], ["狗", "gǒu", "собака"], ["，"], ["猫", "māo", "кошка"], ["很", "hěn", "очень"], ["爱", "ài", "любить"], ["喵喵叫", "miāo miāo jiào", "мяукать"], ["。"]]], "ru": "В нашей семье пять человек: папа, мама, старший брат, младшая сестра и я. Мой папа — учитель математики, он высокий. Моя мама очень красивая, она любит чай. У нас дома тоже есть кошка и собака, кошка очень любит мяукать.", "q": "Кем работает папа в рассказе?", "opts": ["Учителем английского", "Учителем математики", "Танцором"], "ans": 1}, {"id": "r6", "title": "Погода в городе", "topic": "weather", "isNew": false, "sents": [[["我", "wǒ", "я"], ["住", "zhù", "жить"], ["在", "zài", "в"], ["一个", "yī ge", "один"], ["大", "dà", "большой"], ["城市", "chéng shì", "город"], ["，"], ["这个", "zhè ge", "этот"], ["城市", "chéng shì", "город"], ["很", "hěn", "очень"], ["美", "měi", "красивый"], ["。"]], [["昨天", "zuó tiān", "вчера"], ["天气", "tiān qì", "погода"], ["很", "hěn", "очень"], ["冷", "lěng", "холодно"], ["，"], ["下", "xià", "идти (об осадках)"], ["雨", "yǔ", "дождь"], ["了", "le", "частица завершённости"], ["，"], ["风", "fēng", "ветер"], ["很", "hěn", "очень"], ["大", "dà", "сильный, большой"], ["。"]], [["今天", "jīn tiān", "сегодня"], ["不", "bú", "не"], ["下", "xià", "идти"], ["雨", "yǔ", "дождь"], ["，"], ["也", "yě", "тоже"], ["不", "bú", "не"], ["下", "xià", "идти"], ["雪", "xuě", "снег"], ["，"], ["今天", "jīn tiān", "сегодня"], ["多云", "duō yún", "облачно"], ["，"], ["很", "hěn", "очень"], ["凉爽", "liáng shuǎng", "прохладно"], ["。"]], [["我", "wǒ", "я"], ["喜欢", "xǐ huan", "нравиться"], ["温暖", "wēn nuǎn", "тёплый"], ["的", "de", "частица определения"], ["天气", "tiān qì", "погода"], ["，"], ["不", "bù", "не"], ["喜欢", "xǐ huan", "нравиться"], ["雾", "wù", "туман"], ["。"]]], "ru": "Я живу в большом городе, этот город очень красивый. Вчера погода была очень холодная, шёл дождь, ветер был сильный. Сегодня нет дождя и нет снега, сегодня облачно и очень прохладно. Мне нравится тёплая погода, не нравится туман.", "q": "Что герою НЕ нравится в погоде?", "opts": ["Тёплая погода", "Облачность", "Туман"], "ans": 2}, {"id": "r7", "title": "День рождения и время", "topic": "time", "isNew": false, "sents": [[["今天", "jīn tiān", "сегодня"], ["十", "shí", "десять"], ["月", "yuè", "месяц"], ["八", "bā", "восемь"], ["号", "hào", "число"], ["，"], ["星期", "xīng qī", "неделя"], ["四", "sì", "четыре (четверг)"], ["。"]], [["明天", "míng tiān", "завтра"], ["是", "shì", "есть"], ["我", "wǒ", "мой"], ["的", "de", "принадлежность"], ["生日", "shēng rì", "день рождения"], ["，"], ["我", "wǒ", "мне"], ["二十七", "èr shí qī", "27"], ["岁", "suì", "лет"], ["。"]], [["请问", "qǐng wèn", "скажите, пожалуйста"], ["，"], ["现在", "xiàn zài", "сейчас"], ["几", "jǐ", "сколько"], ["点", "diǎn", "час"], ["？"], ["现在", "xiàn zài", "сейчас"], ["下午", "xià wǔ", "после полудня"], ["三", "sān", "три"], ["点", "diǎn", "час"], ["半", "bàn", "половина"], ["。"]], [["晚上", "wǎn shang", "вечером"], ["六", "liù", "шесть"], ["点", "diǎn", "час"], ["一", "yī", "один"], ["刻", "kè", "четверть часа"], ["，"], ["我", "wǒ", "я"], ["和", "hé", "с"], ["父母", "fù mǔ", "родители"], ["在", "zài", "в"], ["家", "jiā", "дома"], ["在一起", "zài yī qǐ", "вместе"], ["。"]]], "ru": "Сегодня 8 октября, четверг. Завтра мой день рождения, мне 27 лет. Скажите, пожалуйста, который сейчас час? Сейчас 3:30 дня. В 6:15 вечера я дома вместе с родителями.", "q": "Во сколько герой будет дома с родителями?", "opts": ["В 3:30 дня", "В 6:15 вечера", "В 8:00 утра"], "ans": 1}, {"id": "r8", "title": "Знакомство", "topic": "intro", "isNew": false, "sents": [[["大家", "dà jiā", "все"], ["好", "hǎo", "хорошо (привет!)"], ["！"], ["我", "wǒ", "я"], ["叫", "jiào", "зваться"], ["葛利高里", "gé lì gāo lǐ", "Григорий"], ["，"], ["我", "wǒ", "я"], ["是", "shì", "есть"], ["俄罗斯", "é luó sī", "Россия"], ["人", "rén", "человек"], ["。"]], [["我", "wǒ", "мой"], ["的", "de", "принадлежность"], ["朋友", "péng you", "друг / подруга"], ["叫", "jiào", "зваться"], ["波莉纳", "bō lì nà", "Полина"], ["，"], ["她", "tā", "она"], ["是", "shì", "есть"], ["英语", "yīng yǔ", "английский язык"], ["老师", "lǎo shī", "учитель"], ["。"]], [["我们", "wǒ men", "мы"], ["每", "měi", "каждый"], ["天", "tiān", "день"], ["说", "shuō", "говорить"], ["俄语", "é yǔ", "русский язык"], ["，"], ["也", "yě", "тоже"], ["学习", "xué xí", "изучать"], ["汉语", "hàn yǔ", "китайский язык"], ["和", "hé", "и"], ["汉字", "hàn zì", "иероглифы"], ["。"]], [["明天", "míng tiān", "завтра"], ["上午", "shàng wǔ", "утром (до полудня)"], ["十", "shí", "десять"], ["点", "diǎn", "часов"], ["见", "jiàn", "увидеться"], ["！"], ["晚安", "wǎn ān", "спокойной ночи"], ["，"], ["好梦", "hǎo mèng", "сладких снов"], ["！"]]], "ru": "Всем привет! Меня зовут Григорий, я из России. Мою подругу зовут Полина, она учитель английского. Каждый день мы говорим по-русски, а также учим китайский язык и иероглифы. Увидимся завтра в 10 утра! Спокойной ночи, сладких снов!", "q": "Во сколько друзья договорились увидеться завтра?", "opts": ["В 10 утра", "В полдень", "В 6 вечера"], "ans": 0}];
 
   function getFilteredReadingTexts() {
     if (store.topic && store.topic !== 'all') {
@@ -4835,6 +5231,277 @@
       playSfx('tap');
     }
     renderReading();
+  };
+
+  /* =====================================================================
+     РЕЖИМ 16: УЧИТЬ ПО 5 СЛОВ (МИНИ-ПОРЦИИ: КЛЮЧИ → ТЕСТ → ПИНЬИНЬ → ПРОПИСЬ)
+     ===================================================================== */
+  let b5Writer = null;
+  function startBatch5() {
+    const pool = getScopedVocab();
+    const unmastered = pool.filter(v => !store.mastered.includes(v[0]));
+    const source = unmastered.length >= 5 ? shuffle(unmastered) : shuffle(pool);
+    const batch = source.slice(0, Math.min(5, source.length));
+    const steps = [];
+    // Phase 1: Intro with radical breakdown
+    batch.forEach((item, idx) => steps.push({ phase: 1, kind: 'intro', item, num: idx + 1 }));
+    // Phase 2: Recognize translation
+    shuffle(batch).forEach(item => steps.push({ phase: 2, kind: 'hz2ru', item }));
+    // Phase 3: Recognize pinyin / tones
+    shuffle(batch).forEach(item => steps.push({ phase: 3, kind: 'hz2py', item }));
+    // Phase 4: Write 1 key hanzi per word from memory
+    const seenW = new Set();
+    batch.forEach(item => {
+      const ch = [...item[0]].find(c => !seenW.has(c)) || [...item[0]][0];
+      if (!seenW.has(ch)) {
+        seenW.add(ch);
+        const wObj = ALL_WRITE_CHARS.find(x => x.c === ch) || { c: ch, p: item[1].split(' ')[0] || item[1], r: item[2] };
+        steps.push({ phase: 4, kind: 'write', item, wItem: wObj });
+      }
+    });
+    state = { mode: 'batch5', batch, steps, idx: 0, answered: false, opts: [], b5Outline: false };
+    showScreen('batch5');
+    document.getElementById('batch5-active').style.display = 'block';
+    document.getElementById('batch5-done').style.display = 'none';
+    renderBatch5Step();
+  }
+
+  function renderBatch5Step() {
+    stopZhAudio();
+    const step = state.steps[state.idx];
+    if (!step) return;
+    state.answered = false;
+    const phaseNames = {
+      1: 'Этап 1/4: Знакомство и ключи',
+      2: 'Этап 2/4: Узнать перевод',
+      3: 'Этап 3/4: Выбрать пиньинь',
+      4: 'Этап 4/4: Пропись по памяти'
+    };
+    document.getElementById('batch5-step-label').textContent = `Шаг ${state.idx + 1} из ${state.steps.length}`;
+    document.getElementById('batch5-phase-label').textContent = phaseNames[step.phase] || '';
+    document.getElementById('batch5-prog-fill').style.width = `${Math.round(((state.idx + 1) / state.steps.length) * 100)}%`;
+
+    document.getElementById('batch5-intro-area').style.display = step.kind === 'intro' ? 'block' : 'none';
+    document.getElementById('batch5-quiz-area').style.display = (step.kind === 'hz2ru' || step.kind === 'hz2py') ? 'block' : 'none';
+    document.getElementById('batch5-write-area').style.display = step.kind === 'write' ? 'block' : 'none';
+    document.getElementById('b5-nav-row').style.display = 'none';
+    const b5Prev = document.getElementById('b5-prev-btn');
+    if (b5Prev) b5Prev.disabled = state.idx === 0;
+    const fb = document.getElementById('b5-feedback');
+    fb.className = 'feedback';
+    fb.textContent = '';
+
+    if (step.kind === 'intro') {
+      const [hz, py, ru] = step.item;
+      document.getElementById('b5-intro-num').textContent = `Слово ${step.num} из ${state.batch.length}`;
+      document.getElementById('b5-intro-hz').textContent = hz;
+      document.getElementById('b5-intro-py').textContent = py;
+      document.getElementById('b5-intro-ru').textContent = ru;
+      const partsEl = document.getElementById('b5-intro-parts');
+      const pHtml = buildPartsHtml(hz);
+      partsEl.style.display = pHtml ? 'block' : 'none';
+      partsEl.innerHTML = pHtml;
+      setTimeout(() => speakZh(hz, 0.9), 150);
+      return;
+    }
+
+    if (step.kind === 'write') {
+      state.b5Outline = false;
+      state.b5WriteMistakes = 0;
+      document.getElementById('b5-outline-btn').textContent = '👁️ Контур';
+      document.getElementById('b5-w-py').textContent = step.wItem.p;
+      document.getElementById('b5-w-ru').textContent = step.wItem.r;
+      document.getElementById('b5-w-status').textContent = 'Напиши иероглиф по памяти (или включи контур)';
+      const target = document.getElementById('b5-hanzi-target');
+      target.innerHTML = '';
+      b5Writer = null;
+      if (typeof HanziWriter !== 'undefined') {
+        try {
+          b5Writer = HanziWriter.create(target, step.wItem.c, {
+            width: 256, height: 256, padding: 16,
+            showCharacter: false, showOutline: false,
+            outlineColor: '#cbd5e1', strokeColor: '#0f172a',
+            highlightColor: '#e11d48', drawingColor: '#2563eb',
+            drawingWidth: 18, showHintAfterMisses: 2, highlightOnComplete: true
+          });
+          b5Writer.quiz({
+            onCorrectStroke: () => { playSfx('tap'); haptic('tap'); },
+            onMistake: () => {
+              playSfx('bad'); haptic('bad');
+              state.b5WriteMistakes += 1;
+              if (state.b5WriteMistakes === 2) logMistake(step.item[0]);
+            },
+            onComplete: () => {
+              state.answered = true;
+              awardXP(10, true);
+              speakZh(step.wItem.c, 0.9);
+              fb.className = 'feedback good';
+              fb.textContent = `✅ Отлично! ${step.wItem.c} (${step.item[0]} — ${step.item[2]})`;
+              document.getElementById('b5-nav-row').style.display = 'flex';
+            }
+          });
+        } catch (e) {
+          document.getElementById('b5-nav-row').style.display = 'flex';
+        }
+      } else {
+        document.getElementById('b5-w-status').textContent = 'Прописи недоступны офлайн';
+        document.getElementById('b5-nav-row').style.display = 'flex';
+      }
+      return;
+    }
+
+    const item = step.item;
+    document.getElementById('b5-q-type').textContent = step.kind === 'hz2ru' ? 'Выбери перевод' : 'Выбери пиньинь';
+    document.getElementById('b5-q-main').textContent = item[0];
+    document.getElementById('b5-q-main').className = 'blitz-q-main hz';
+    const dist = pickSmartDistractors(item, step.kind, 3);
+    const opts = shuffle([item, ...dist]).map(v => ({
+      correct: v[0] === item[0],
+      label: step.kind === 'hz2ru' ? v[2] : v[1]
+    }));
+    state.opts = opts;
+    const box = document.getElementById('b5-opts');
+    box.innerHTML = '';
+    opts.forEach((o, i) => {
+      const b = document.createElement('button');
+      b.className = 'blitz-opt';
+      b.textContent = o.label;
+      b.onclick = () => answerBatch5Opt(i, b);
+      box.appendChild(b);
+    });
+  }
+
+  function answerBatch5Opt(idx, btnEl) {
+    if (state.answered) return;
+    state.answered = true;
+    const step = state.steps[state.idx];
+    const o = state.opts[idx];
+    const fb = document.getElementById('b5-feedback');
+    if (o.correct) {
+      btnEl.classList.add('ok');
+      awardXP(6, true);
+      speakZh(step.item[0], 0.9);
+      fb.className = 'feedback good';
+      fb.textContent = `✅ Верно! ${step.item[0]} (${step.item[1]}) — ${step.item[2]}`;
+    } else {
+      btnEl.classList.add('bad');
+      const allBtns = document.querySelectorAll('#b5-opts .blitz-opt');
+      state.opts.forEach((op, i) => { if (op.correct && allBtns[i]) allBtns[i].classList.add('ok'); });
+      awardXP(0, false, step.item[0]);
+      fb.className = 'feedback bad';
+      fb.textContent = `❌ Верно: ${step.item[0]} (${step.item[1]}) — ${step.item[2]}`;
+    }
+    document.getElementById('b5-nav-row').style.display = 'flex';
+  }
+
+  window.nextBatch5Step = function () {
+    state.idx += 1;
+    if (state.idx >= state.steps.length) {
+      document.getElementById('batch5-active').style.display = 'none';
+      document.getElementById('batch5-done').style.display = 'block';
+      state.batch.forEach(item => updateSrs(item[0], 1));
+      awardXP(30, true);
+      if (typeof confetti === 'function') {
+        try { confetti({ particleCount: 70, spread: 60, origin: { y: 0.6 } }); } catch (e) {}
+      }
+      document.getElementById('b5-done-words').innerHTML =
+        state.batch.map(w => `<span class="hz" style="font-size:17px; color:var(--text);">${w[0]}</span> (${w[1]}) — ${w[2]}`).join('<br>');
+      return;
+    }
+    renderBatch5Step();
+  };
+  window.prevBatch5Step = function () {
+    if (state.idx <= 0) return;
+    state.idx -= 1;
+    playSfx('tap');
+    renderBatch5Step();
+  };
+  window.speakBatch5 = function (rate) {
+    const step = state.steps && state.steps[state.idx];
+    if (!step) return;
+    toggleSpeakZh(step.kind === 'write' ? step.wItem.c : step.item[0], rate);
+  };
+  window.toggleBatch5Outline = function () {
+    if (!b5Writer) return;
+    state.b5Outline = !state.b5Outline;
+    playSfx('tap');
+    if (state.b5Outline) b5Writer.showOutline();
+    else b5Writer.hideOutline();
+    document.getElementById('b5-outline-btn').textContent = state.b5Outline ? '🙈 Скрыть контур' : '👁️ Контур';
+  };
+  window.animateBatch5Write = function () {
+    if (b5Writer) b5Writer.animateCharacter();
+  };
+
+  /* =====================================================================
+     РЕЖИМ 17: ДВОЙНИКИ (ВИЗУАЛЬНО ПОХОЖИЕ ИЕРОГЛИФЫ)
+     ===================================================================== */
+  function startVTwinRound(score) {
+    const grp = pickNoRepeat(VISUAL_TWINS, 'vtwins');
+    const opts = shuffle([...grp]);
+    const targetChar = pick(opts);
+    const wInfo = ALL_WRITE_CHARS.find(x => x.c === targetChar) || { c: targetChar, p: [...(CHAR_PY[targetChar] || [''])][0], r: CHAR_MEANING[targetChar] || '' };
+    state = { mode: 'vtwins', vtwin: { opts, target: wInfo }, answered: false, picked: null, score };
+    renderVTwin();
+  }
+
+  function renderVTwin() {
+    showScreen('vtwins');
+    const { opts, target } = state.vtwin;
+    document.getElementById('vtwin-py').textContent = target.p;
+    document.getElementById('vtwin-ru').textContent = target.r;
+    const grid = document.getElementById('vtwins-grid');
+    grid.innerHTML = '';
+    opts.forEach(ch => {
+      const b = document.createElement('button');
+      b.className = 'vtwin-card';
+      if (state.answered) {
+        if (ch === target.c) b.classList.add('ok');
+        else if (ch === state.picked) b.classList.add('bad');
+      }
+      b.textContent = ch;
+      b.onclick = () => answerVTwin(ch);
+      grid.appendChild(b);
+    });
+    const fb = document.getElementById('vtwins-feedback');
+    const partsEl = document.getElementById('vtwins-parts');
+    fb.className = 'feedback';
+    if (state.answered) {
+      if (state.picked === target.c) {
+        fb.classList.add('good');
+        fb.textContent = `✅ Точно! ${target.c} (${target.p}) — ${target.r}`;
+      } else {
+        const pickedInfo = ALL_WRITE_CHARS.find(x => x.c === state.picked);
+        fb.classList.add('bad');
+        fb.textContent = `❌ Это было ${state.picked} (${pickedInfo ? pickedInfo.p + ' — ' + pickedInfo.r : ''}). Верно: ${target.c}`;
+      }
+      const pHtml = buildPartsHtml(target.c + (state.picked && state.picked !== target.c ? state.picked : ''));
+      partsEl.style.display = pHtml ? 'block' : 'none';
+      partsEl.innerHTML = pHtml;
+    } else {
+      fb.textContent = '';
+      partsEl.style.display = 'none';
+    }
+    document.getElementById('vtwins-score').textContent = state.score ? `Угадано за сессию: ${state.score}` : '';
+  }
+
+  function answerVTwin(ch) {
+    if (state.answered) return;
+    state.answered = true;
+    state.picked = ch;
+    const target = state.vtwin.target;
+    if (ch === target.c) {
+      state.score += 1;
+      awardXP(10, true);
+      speakZh(target.c, 0.9);
+    } else {
+      awardXP(0, false, target.c);
+    }
+    renderVTwin();
+  }
+
+  window.speakVTwin = function (rate) {
+    if (state.vtwin && state.vtwin.target) toggleSpeakZh(state.vtwin.target.c, rate);
   };
 
   // Инициализация
