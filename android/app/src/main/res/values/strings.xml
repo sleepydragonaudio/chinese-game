@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Китайский</string>
+    <!-- Замени на ссылку твоего GitHub Pages, например: https://username.github.io/chinese-game/ -->
+    <!-- Если не менять — приложение само спросит ссылку при первом запуске и запомнит её -->
+    <string name="app_url">https://sleepydragonaudio.github.io/chinese-game/</string>
+</resources>
