@@ -2736,6 +2736,7 @@
 
   function stopZhAudio() {
     ttsSeq += 1;
+    if (window.AndroidNative && typeof window.AndroidNative.stopSpeak === 'function') { try { window.AndroidNative.stopSpeak(); } catch (e) {} }
     clearTimeout(activeTtsTimer);
     activeTtsTimer = null;
     if (activeTtsAudio) {
@@ -2782,6 +2783,9 @@
     const clean = String(text).trim();
     if (!clean) return;
     stopZhAudio();
+    if (window.AndroidNative && typeof window.AndroidNative.speak === 'function') {
+      try { if (window.AndroidNative.speak(clean, rate)) return; } catch (e) {}
+    }
     const mySeq = ttsSeq;
     const q = encodeURIComponent(clean);
     const urls = [
@@ -3679,6 +3683,7 @@
     voiceActive = false;
     if (voiceRecTimer) { clearTimeout(voiceRecTimer); voiceRecTimer = null; }
     if (voiceSilenceTimer) { clearTimeout(voiceSilenceTimer); voiceSilenceTimer = null; }
+    if (window.AndroidNative && typeof window.AndroidNative.stopSpeech === 'function') { try { window.AndroidNative.stopSpeech(); } catch (e) {} }
     if (sharedRecog) {
       try { sharedRecog.onresult = null; sharedRecog.onerror = null; sharedRecog.onend = null; sharedRecog.stop(); } catch (e) {}
     }
@@ -3823,6 +3828,57 @@
     }
   }
 
+  window.onNativeSpeechEvent = function (type, payload) {
+    if (voiceFinalized && type !== 'ready') return;
+    const item = state.deck && state.deck[state.idx];
+    const targetHz = item ? item[0] : '';
+    const targetLen = stripNonHanzi(targetHz).length;
+    if (type === 'ready') {
+      voiceActive = true;
+      updateVoiceUi();
+      setVoiceResult('🎙️ Слушаю по-китайски... Говори чётко', '');
+      return;
+    }
+    if (type === 'error') {
+      if (voiceLastBestText && (payload === 'no-speech' || payload === 'error-6' || payload === 'error-7')) {
+        finalizeSpeechRecognition();
+        return;
+      }
+      voiceActive = false;
+      updateVoiceUi();
+      if (payload === 'no-speech') {
+        setVoiceResult('Тишина — ничего не услышал. Нажми «🎙️ Сказать» и попробуй ещё раз.', 'warn');
+      } else if (payload === 'not-allowed') {
+        setVoiceResult('Разреши доступ к микрофону для приложения «Китайский» в настройках Android.', 'warn');
+      } else {
+        voiceForceRecorder = true;
+        updateVoiceUi();
+        setVoiceResult('Переключил на запись для сравнения с носителем — нажми «🎙️ Записать себя»!', 'warn');
+      }
+      return;
+    }
+    const list = Array.isArray(payload) ? payload : [];
+    for (const tr of list) {
+      const sc = scoreSpeechMatch(tr || '', targetHz);
+      if (sc.pct > voiceLastBestScore.pct || (sc.pct === voiceLastBestScore.pct && (tr || '').length > voiceLastBestText.length)) {
+        voiceLastBestScore = sc;
+        voiceLastBestText = tr || '';
+      }
+    }
+    const autoThreshold = targetLen <= 2 ? 100 : 80;
+    if (type === 'final' || voiceLastBestScore.pct >= autoThreshold) {
+      finalizeSpeechRecognition();
+      return;
+    }
+    setVoiceResult(`🎙️ Слышу: <span class="hz">${voiceLastBestText || '...'}</span>`, '');
+    if (voiceSilenceTimer) clearTimeout(voiceSilenceTimer);
+    if (stripNonHanzi(voiceLastBestText).length > 0) {
+      voiceSilenceTimer = setTimeout(() => {
+        if (voiceActive && !voiceFinalized) finalizeSpeechRecognition();
+      }, 1500);
+    }
+  };
+
   window.toggleVoicePractice = function () {
     if (voiceActive) {
       if (voiceRecorder && voiceRecorder.state !== 'inactive') {
@@ -3839,6 +3895,21 @@
     stopZhAudio();
     const targetHz = item[0];
     const targetLen = stripNonHanzi(targetHz).length;
+    if (window.AndroidNative && typeof window.AndroidNative.startSpeech === 'function' && !voiceForceRecorder) {
+      voiceLastBestText = '';
+      voiceLastBestScore = { pct: -1, html: '' };
+      voiceFinalized = false;
+      voiceActive = true;
+      updateVoiceUi();
+      setVoiceResult('🎙️ Слушаю по-китайски... Говори чётко', '');
+      try {
+        window.AndroidNative.startSpeech();
+        voiceRecTimer = setTimeout(() => {
+          if (voiceActive && !voiceFinalized) finalizeSpeechRecognition();
+        }, 9000);
+        return;
+      } catch (e) {}
+    }
     const SR = !voiceForceRecorder && (window.SpeechRecognition || window.webkitSpeechRecognition);
     if (!SR) {
       startFallbackRecorder();
