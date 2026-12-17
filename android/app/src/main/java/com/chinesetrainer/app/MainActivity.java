@@ -10,6 +10,7 @@ import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
 import android.net.ConnectivityManager;
 import android.net.NetworkInfo;
+import android.os.Build;
 import android.os.Bundle;
 import android.speech.RecognitionListener;
 import android.speech.RecognizerIntent;
@@ -42,6 +43,7 @@ public class MainActivity extends Activity implements TextToSpeech.OnInitListene
     private TextToSpeech tts;
     private boolean ttsReady = false;
     private SpeechRecognizer speechRecognizer;
+    private boolean speechIsOnDevice = false;
     private boolean speechListening = false;
     private boolean pendingStartSpeech = false;
 
@@ -158,8 +160,23 @@ public class MainActivity extends Activity implements TextToSpeech.OnInitListene
         }
         runOnUiThread(() -> {
             try {
+                boolean offline = !isOnline();
+                boolean useOnDevice = offline
+                        && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
+                        && SpeechRecognizer.isOnDeviceRecognitionAvailable(this);
+
+                if (speechRecognizer != null && speechIsOnDevice != useOnDevice) {
+                    try { speechRecognizer.destroy(); } catch (Exception ignored) {}
+                    speechRecognizer = null;
+                }
+
                 if (speechRecognizer == null) {
-                    speechRecognizer = SpeechRecognizer.createSpeechRecognizer(this);
+                    speechIsOnDevice = useOnDevice;
+                    if (useOnDevice && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                        speechRecognizer = SpeechRecognizer.createOnDeviceSpeechRecognizer(this);
+                    } else {
+                        speechRecognizer = SpeechRecognizer.createSpeechRecognizer(this);
+                    }
                     speechRecognizer.setRecognitionListener(new RecognitionListener() {
                         @Override public void onReadyForSpeech(Bundle params) {
                             speechListening = true;
@@ -198,6 +215,9 @@ public class MainActivity extends Activity implements TextToSpeech.OnInitListene
                 intent.putExtra(RecognizerIntent.EXTRA_ONLY_RETURN_LANGUAGE_PREFERENCE, "zh-CN");
                 intent.putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS, true);
                 intent.putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 3);
+                if (offline) {
+                    intent.putExtra(RecognizerIntent.EXTRA_PREFER_OFFLINE, true);
+                }
                 speechRecognizer.startListening(intent);
             } catch (Exception e) {
                 speechListening = false;
