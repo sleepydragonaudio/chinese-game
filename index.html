@@ -3661,22 +3661,26 @@
     renderFlash();
   }
 
-  let voiceRecog = null;
+  let sharedRecog = null;
   let voiceRecorder = null;
   let voiceStream = null;
   let voiceChunks = [];
   let voiceBlobUrl = null;
   let voiceRecTimer = null;
+  let voiceSilenceTimer = null;
   let voiceActive = false;
   let voiceForceRecorder = false;
   let voiceCardKey = '';
+  let voiceLastBestText = '';
+  let voiceLastBestScore = { pct: -1, html: '' };
+  let voiceFinalized = false;
 
   function cleanupVoiceRecording(clearUrl) {
     voiceActive = false;
     if (voiceRecTimer) { clearTimeout(voiceRecTimer); voiceRecTimer = null; }
-    if (voiceRecog) {
-      try { voiceRecog.onresult = null; voiceRecog.onerror = null; voiceRecog.onend = null; voiceRecog.abort(); } catch (e) {}
-      voiceRecog = null;
+    if (voiceSilenceTimer) { clearTimeout(voiceSilenceTimer); voiceSilenceTimer = null; }
+    if (sharedRecog) {
+      try { sharedRecog.onresult = null; sharedRecog.onerror = null; sharedRecog.onend = null; sharedRecog.stop(); } catch (e) {}
     }
     if (voiceRecorder && voiceRecorder.state !== 'inactive') {
       try { voiceRecorder.stop(); } catch (e) {}
@@ -3750,6 +3754,34 @@
     return { pct: Math.round((hits / t.length) * 100), html };
   }
 
+  function finalizeSpeechRecognition() {
+    if (voiceFinalized) return;
+    voiceFinalized = true;
+    voiceActive = false;
+    if (voiceSilenceTimer) { clearTimeout(voiceSilenceTimer); voiceSilenceTimer = null; }
+    if (voiceRecTimer) { clearTimeout(voiceRecTimer); voiceRecTimer = null; }
+    if (sharedRecog) {
+      try { sharedRecog.onresult = null; sharedRecog.onerror = null; sharedRecog.onend = null; sharedRecog.stop(); } catch (e) {}
+    }
+    updateVoiceUi();
+    if (!voiceLastBestText || voiceLastBestScore.pct < 0) {
+      setVoiceResult('Тишина — ничего не услышал. Нажми «🎙️ Сказать» и попробуй ещё раз.', 'warn');
+      return;
+    }
+    if (voiceLastBestScore.pct >= 80) {
+      playSfx('ok');
+      haptic('ok');
+      setVoiceResult(`✅ Отлично (${voiceLastBestScore.pct}%)! <div class="hz" style="font-size:19px; margin-top:4px;">${voiceLastBestScore.html}</div><div style="font-size:12px; color:var(--muted); margin-top:3px;">Услышано: ${voiceLastBestText}</div>`, 'good');
+    } else {
+      playSfx('tap');
+      setVoiceResult(`🔍 Совпало ${voiceLastBestScore.pct}%: <div class="hz" style="font-size:19px; margin-top:4px;">${voiceLastBestScore.html}</div><div style="font-size:12px; color:var(--muted); margin-top:3px;">Услышано: ${voiceLastBestText} · послушай оригинал</div>`, 'warn');
+    }
+    if (!state.flipped) {
+      state.flipped = true;
+      renderFlash();
+    }
+  }
+
   async function startFallbackRecorder() {
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === 'undefined') {
       setVoiceResult('Микрофон недоступен в этом браузере. Попробуй открыть игру в Chrome или выдать Telegram доступ к микрофону.', 'warn');
@@ -3795,6 +3827,8 @@
     if (voiceActive) {
       if (voiceRecorder && voiceRecorder.state !== 'inactive') {
         try { voiceRecorder.stop(); } catch (e) {}
+      } else if (voiceLastBestText) {
+        finalizeSpeechRecognition();
       } else {
         cleanupVoiceRecording(false);
       }
@@ -3804,83 +3838,107 @@
     if (!item) return;
     stopZhAudio();
     const targetHz = item[0];
+    const targetLen = stripNonHanzi(targetHz).length;
     const SR = !voiceForceRecorder && (window.SpeechRecognition || window.webkitSpeechRecognition);
     if (!SR) {
       startFallbackRecorder();
       return;
     }
     try {
-      const recog = new SR();
-      recog.lang = 'zh-CN';
-      recog.interimResults = true;
-      recog.maxAlternatives = 3;
-      recog.continuous = false;
-      voiceRecog = recog;
+      if (!sharedRecog) {
+        sharedRecog = new SR();
+        sharedRecog.lang = 'zh-CN';
+        sharedRecog.interimResults = true;
+        sharedRecog.maxAlternatives = 3;
+        sharedRecog.continuous = false;
+      }
+      voiceLastBestText = '';
+      voiceLastBestScore = { pct: -1, html: '' };
+      voiceFinalized = false;
       voiceActive = true;
       updateVoiceUi();
       setVoiceResult('🎙️ Слушаю по-китайски... Говори чётко', '');
 
-      let gotFinal = false;
-      recog.onresult = (ev) => {
-        let bestText = '';
-        let bestScore = { pct: -1, html: '' };
+      sharedRecog.onresult = (ev) => {
+        if (voiceFinalized) return;
         let isFinal = false;
-        for (let i = ev.resultIndex; i < ev.results.length; i++) {
+        let combinedInterim = '';
+        for (let i = 0; i < ev.results.length; i++) {
           const res = ev.results[i];
           if (res.isFinal) isFinal = true;
+          combinedInterim += (res[0] ? res[0].transcript : '');
           for (let a = 0; a < res.length; a++) {
             const tr = res[a].transcript || '';
             const sc = scoreSpeechMatch(tr, targetHz);
-            if (sc.pct > bestScore.pct) {
-              bestScore = sc;
-              bestText = tr;
+            if (sc.pct > voiceLastBestScore.pct || (sc.pct === voiceLastBestScore.pct && tr.length > voiceLastBestText.length)) {
+              voiceLastBestScore = sc;
+              voiceLastBestText = tr;
             }
           }
         }
-        if (!isFinal) {
-          setVoiceResult(`🎙️ Слышу: <span class="hz">${bestText || '...'}</span>`, '');
+        if (combinedInterim) {
+          const scComb = scoreSpeechMatch(combinedInterim, targetHz);
+          if (scComb.pct > voiceLastBestScore.pct) {
+            voiceLastBestScore = scComb;
+            voiceLastBestText = combinedInterim;
+          }
+        }
+
+        // Мгновенно засчитываем, как только распозналось верно (даже на interim!)
+        const autoThreshold = targetLen <= 2 ? 100 : 80;
+        if (voiceLastBestScore.pct >= autoThreshold) {
+          finalizeSpeechRecognition();
           return;
         }
-        gotFinal = true;
-        voiceActive = false;
-        updateVoiceUi();
-        if (bestScore.pct >= 80) {
-          playSfx('ok');
-          haptic('ok');
-          setVoiceResult(`✅ Отлично (${bestScore.pct}%)! <div class="hz" style="font-size:19px; margin-top:4px;">${bestScore.html}</div><div style="font-size:12px; color:var(--muted); margin-top:3px;">Услышано: ${bestText}</div>`, 'good');
-        } else {
-          playSfx('tap');
-          setVoiceResult(`🔍 Совпало ${bestScore.pct}%: <div class="hz" style="font-size:19px; margin-top:4px;">${bestScore.html}</div><div style="font-size:12px; color:var(--muted); margin-top:3px;">Услышано: ${bestText || '—'} · послушай оригинал</div>`, 'warn');
+
+        if (isFinal) {
+          finalizeSpeechRecognition();
+          return;
         }
-        if (!state.flipped) {
-          state.flipped = true;
-          renderFlash();
+
+        setVoiceResult(`🎙️ Слышу: <span class="hz">${voiceLastBestText || '...'}</span>`, '');
+        if (voiceSilenceTimer) clearTimeout(voiceSilenceTimer);
+        if (stripNonHanzi(voiceLastBestText).length > 0) {
+          voiceSilenceTimer = setTimeout(() => {
+            if (voiceActive && !voiceFinalized) finalizeSpeechRecognition();
+          }, 1600);
         }
       };
 
-      recog.onerror = (ev) => {
+      sharedRecog.onerror = (ev) => {
+        if (voiceFinalized) return;
         const err = ev && ev.error ? ev.error : '';
+        if (voiceLastBestText && (err === 'no-speech' || err === 'aborted')) {
+          finalizeSpeechRecognition();
+          return;
+        }
         cleanupVoiceRecording(false);
         if (err === 'no-speech') {
           setVoiceResult('Тишина — ничего не услышал. Нажми «🎙️ Сказать» и попробуй ещё раз.', 'warn');
         } else if (err === 'not-allowed') {
           setVoiceResult('Нет доступа к микрофону — разреши микрофон для Telegram в настройках телефона.', 'warn');
         } else {
-          // WebView часто блокирует SpeechRecognition — мягко переключаем на диктофон-сравнение
           voiceForceRecorder = true;
           updateVoiceUi();
           setVoiceResult('Распознавание речи недоступно в этом WebView — переключил на режим записи себя для сравнения с носителем. Нажми «🎙️ Записать себя»!', 'warn');
         }
       };
 
-      recog.onend = () => {
-        if (voiceActive && !gotFinal) {
-          voiceActive = false;
-          updateVoiceUi();
+      sharedRecog.onend = () => {
+        if (voiceActive && !voiceFinalized) {
+          if (voiceLastBestText) {
+            finalizeSpeechRecognition();
+          } else {
+            voiceActive = false;
+            updateVoiceUi();
+          }
         }
       };
 
-      recog.start();
+      sharedRecog.start();
+      voiceRecTimer = setTimeout(() => {
+        if (voiceActive && !voiceFinalized) finalizeSpeechRecognition();
+      }, 9000);
     } catch (e) {
       voiceForceRecorder = true;
       cleanupVoiceRecording(false);
