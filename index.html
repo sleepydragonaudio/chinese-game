@@ -3875,9 +3875,15 @@
       } else if (payload === 'not-allowed') {
         setVoiceResult('Разреши доступ к микрофону для приложения «Китайский» в настройках Android.', 'warn');
       } else {
-        voiceForceRecorder = true;
-        updateVoiceUi();
-        setVoiceResult('Переключил на запись для сравнения с носителем — нажми «🎙️ Записать себя»!', 'warn');
+        const errMap = {
+          'error-2': 'Нет сети для онлайн-распознавания',
+          'error-5': 'Ошибка клиента распознавания',
+          'error-8': 'Микрофон занят, попробуй через секунду',
+          'error-12': 'Язык zh-CN не поддерживается оффлайн-движком',
+          'error-13': 'Оффлайн-пакет zh-CN недоступен для сторонних приложений'
+        };
+        const msg = errMap[payload] || ('Ошибка распознавания (' + payload + ')');
+        setVoiceResult(msg + '. <button onclick="startFallbackRecorder()" style="margin-top:6px; border:1px solid var(--blue); background:var(--surface); color:var(--blue); border-radius:8px; padding:4px 9px; font-size:12px; font-weight:700; cursor:pointer;">🔴 Записать себя для сравнения</button>', 'warn');
       }
       return;
     }
